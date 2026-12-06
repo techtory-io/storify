@@ -1,8 +1,8 @@
 {
   "name": "storify",
   "displayName": "Storify",
-  "version": "2.2.0",
-  "description": "Turn any app codebase into a complete App Store and Google Play listing: screenshot campaigns for every device family rendered from source code, the Play feature graphic, and ASO research with keywords, descriptions, and tags. No simulator, emulator, device, or build required.",
+  "version": "2.3.0",
+  "description": "Turn any app codebase into a complete App Store and Google Play listing: screenshot campaigns for every device family rendered from source code, the App Store header and search results images, the Play feature graphic, and ASO research with keywords, descriptions, and tags. No simulator, emulator, device, or build required.",
   "license": "MIT",
   "keywords": [
     "app-store",
@@ -12,6 +12,7 @@
     "app-store-optimization",
     "store-listing",
     "feature-graphic",
+    "product-page-header",
     "mobile-apps",
     "react-native",
     "expo",

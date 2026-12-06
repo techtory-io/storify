@@ -20,6 +20,28 @@ Current baseline from the official page:
 - Older families (Face ID, Home Button iPhones; 12.9-, 10.5-, 9.7-inch iPads) are scaled from the sets above; produce them only on request, from the live table.
 - Mac, Apple TV, Apple Vision Pro, and Apple Watch apps have separate screenshot requirements; fetch the current exact requirements if those targets are present.
 
+## Apple App Store header and search results images (creative assets)
+
+Official sources: https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications and https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets
+
+Current baseline from the official pages:
+
+- Creative assets are optional and separate from screenshots and app previews. They are available for iOS and iPadOS apps and games, to people running iOS 27 or iPadOS 27 or later. Apple describes them as showing the app's overall value, brand, or excitement, "distinct from the in-use functionality requirement" of screenshots and previews.
+- In App Store Connect they are under Product Page Information, in the **Header and Search Results** tab (then **Header** or **Search Results**). They can also be uploaded in Asset Library and from custom product pages, product page optimization tests, and in-app events. Approved assets can replace the live ones without a new app version.
+
+| Placement | Aspect ratio | Resolution (px) | Art safe area (px) | Formats |
+|---|---|---|---|---|
+| Product page header | 21:9 | 3840 × 1646 | 1646 × 661 (x: 1097, y: 493) | .png |
+| Search results | 3:2 | min 1920 × 1280, max 3840 × 2560 | max 2168 × 1030 (x: 836, y: 765) | .jpeg, .jpg, .png |
+| Universal asset (both placements) | 16:9 | 5244 × 2950 | 1402 × 962 (x: 1921, y: 660) | .png |
+
+- Images cannot contain alpha channels or transparency.
+- Apple's layout guidance: keep key artwork inside the art safe area so it stays visible on every device and orientation, and extend background art across the full canvas. Apple offers downloadable templates on the specifications page.
+- "Use header asset in search results" is available only for a universal asset. Otherwise each placement needs its own image.
+- Apple publishes no file-size limit, count, or text rule for these images. Storify makes one per placement per locale and keeps text to one short line or none. The search results safe area is Apple's figure for the maximum resolution; Storify exports that size.
+- Both placements also accept video: same aspect ratios and resolutions, 30 or 60 fps, 5–30 seconds, .mov, .m4v, or .mp4. Storify does not make video.
+- The App Store Connect Preview button shows the assets on iPhone and iPad in each orientation and language. Storify cannot reproduce that preview; the user should check it before submitting.
+
 ## Google Play phone screenshots
 
 Official source: https://support.google.com/googleplay/android-developer/answer/9866151

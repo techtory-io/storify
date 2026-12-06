@@ -1,6 +1,6 @@
 ---
 name: storify
-description: Turns any app codebase into a complete, store-ready App Store and Google Play listing. It renders faithful replicas of the app's screens from the UI code in a headless browser and produces the screenshot campaign for every device family (iPhone, iPhone Duo, iPad, Android phone, tablets, foldables), the Google Play feature graphic, and the full ASO package (competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a required/optional submission checklist). No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots, a feature graphic, store listing text, keywords, or ASO directly from a repository.
+description: Turns any app codebase into a complete, store-ready App Store and Google Play listing. It renders faithful replicas of the app's screens from the UI code in a headless browser and produces the screenshot campaign for every device family (iPhone, iPhone Duo, iPad, Android phone, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, and the full ASO package (competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a required/optional submission checklist). No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots, a feature graphic, store listing text, keywords, or ASO directly from a repository.
 user-invocable: true
 ---
 
@@ -8,7 +8,7 @@ user-invocable: true
 
 ## Mission
 
-Turn an existing app into a complete, high-converting store listing using its source code: the screenshot campaign for every device family the app supports, the Google Play feature graphic, and the listing text and metadata, written from competitor and keyword research. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
+Turn an existing app into a complete, high-converting store listing using its source code: the screenshot campaign for every device family the app supports, the App Store product page header and search results images, the Google Play feature graphic, and the listing text and metadata, written from competitor and keyword research. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
 
 Work as an App Store Optimization lead would: the listing has to be found (the right keywords in the indexed fields) and chosen (icon, name, first three screenshots, description). Every asset and every line of copy serves one of those two.
 
@@ -37,7 +37,7 @@ Script paths in this file (`scripts/...`) and reference paths (`references/...`)
 
 ## Default behavior
 
-- Produce the full store package by default: screenshots, Google Play feature graphic (when Google Play is in scope), ASO research, listing text, and the submission checklist. If the user asks for only one part ("just the screenshots", "just the description"), do that part and skip the rest.
+- Produce the full store package by default: screenshots, App Store header and search results images (when the App Store is in scope and the user did not decline them), Google Play feature graphic (when Google Play is in scope), ASO research, listing text, and the submission checklist. If the user asks for only one part ("just the screenshots", "just the description"), do that part and skip the rest.
 - If the user asks for both stores, create a shared creative direction with separate platform exports.
 - If the platform is not specified but the codebase clearly targets iOS and Android, prepare both Apple App Store and Google Play phone sets.
 - If orientation is not specified, prefer portrait for consumer mobile apps. For landscape-first games, use the app's real primary gameplay orientation.
@@ -100,12 +100,13 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 6. **Ratings.** Should the rating be shown? No / star rating only / rating with number of ratings / rating with downloads or user count.
 7. **Other proof.** (Multi-select.) A real user review quote / a press quote / a headline number such as users or countries / none.
 
-**Round 3 — devices and listing** (a third call; skip what the request or the code already settled)
+**Round 3 — devices and listing** (a third call, and a fourth when more than four questions remain; skip what the request or the code already settled)
 
 8. **Stores and locales**, only when the request did not settle them.
 9. **Android large screens.** (Ask whenever Google Play is in scope, even if the app is phone-first, because Google Play shows phone apps on tablets and ranks large-screen quality.) Phone only / phone + 7-inch and 10-inch tablets (recommended when the code has any tablet or adaptive layout) / tablets + Chromebook / tablets + foldables. Say what Phase 1 found: whether the code has layouts for those sizes. If it has none, tell the user that tablet screenshots would show the phone layout as the code renders it at that width, and let them decide.
 10. **Apple devices.** (Multi-select.) iPhone medium display, which is required, is always produced. Offer: iPhone large display / iPhone Duo outer and inner displays (required from April 2027 for apps built with the iOS 27.1 SDK or later, and shown with a badge on the product page when supplied earlier) / iPad 13-inch (required when the app runs on iPad; say whether it does) / iPad 11-inch. Recommend the ones the app's targets make required, plus iPhone Duo when the code has adaptive layouts.
-11. **Listing and ASO.** Full package (recommended: competitor study, keywords, all listing text, feature graphic, checklist) / listing text without web research / screenshots and graphics only. Then ask for what cannot be found in code: the launch countries, three to five competitors the user already knows (optional), any existing listing URL, an ASO-tool keyword export if they have one, and the support, marketing, and privacy-policy URLs.
+11. **App Store header and search result.** (Ask whenever the App Store is in scope.) Apple's two optional creative assets for iOS 27 and iPadOS 27 or later: the image at the top of the product page and the image shown with the app in search results. Both, as two dedicated images (recommended) / one universal image used in both places / header only / neither.
+12. **Listing and ASO.** Full package (recommended: competitor study, keywords, all listing text, header and search result images, feature graphic, checklist) / listing text without web research / screenshots and graphics only. Then ask for what cannot be found in code: the launch countries, three to five competitors the user already knows (optional), any existing listing URL, an ASO-tool keyword export if they have one, and the support, marketing, and privacy-policy URLs.
 
 **Follow up for facts.** For every "yes" in round 2, ask for the exact text and figures and where they come from: the precise accolade wording and year, the rating to one decimal and which store and country it is from, the count as it should be printed, the quote verbatim with its attribution. Offer to read them from the public store listing if the user gives the URL. Never estimate, round up, or fill in a figure yourself. If the user cannot supply a fact, leave that element out and say so.
 
@@ -114,7 +115,7 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 - **Google Play:** the Metadata policy and preview-asset guidance do not allow screenshots that show or suggest store performance, rankings, awards, accolades, user testimonials, ratings, download counts, or price and promotion wording. Leave every social-proof element out of the Google Play sets by default, tell the user why, and replace it with a benefit headline. Add them to Google Play only if the user insists after hearing this, and record the policy risk in the delivery report.
 - Google also discourages device imagery in Play screenshots. If the user chose a device style, use it on both stores and note this in the report; if they left it to you, use the 3D device for Apple story frames and the frameless card for Google Play story frames. Showcase frames use a device body on both stores (the user's chosen style, or 3D when they left it to you).
 
-**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, and the full listing package. Record that these were defaults.
+**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, the App Store header and search results images as two dedicated images, and the full listing package. Record that these were defaults.
 
 Write the answers into the "Creative choices" section of `creative-brief.md`, with the source of every social-proof fact.
 
@@ -231,7 +232,27 @@ Google Play requires one 1024 × 500 feature graphic per listing. It is the bann
 - Write its alt text (140 characters or fewer) in `alt-text.md` and `listing.json`.
 - Android TV apps also need a 1280 × 720 banner (`google-play-tv-banner`); make it the same way when the app targets TV.
 
-Apple has no feature graphic. Do not make one for the App Store.
+Apple has no feature graphic. Do not make one for the App Store; its counterparts are the header and search results images below.
+
+#### App Store header and search results images
+
+Apple calls these creative assets. They are optional, separate from screenshots, shown to people on iOS 27 or iPadOS 27 or later, and unlike screenshots they do not have to show the app in use: Apple describes them as showing the app's value, brand, or excitement. Make them per locale whenever the App Store is in scope and the user did not decline them:
+
+| Asset | Profile | Canvas (px) | Art safe area (px, from top-left) | Format | Output |
+|---|---|---|---|---|---|
+| Product page header | `apple-product-page-header` | 3840 × 1646 (21:9), exact | 1646 × 661 at x 1097, y 493 | PNG only | `app-store/header/<locale>/header.png` |
+| Search results | `apple-search-results` | 3840 × 2560 (3:2; Apple accepts 1920 × 1280 up to this) | 2168 × 1030 at x 836, y 765 | PNG (JPEG accepted) | `app-store/search-results/<locale>/search-result.png` |
+| Universal (instead of the two above) | `apple-universal-creative-asset` | 5244 × 2950 (16:9), exact | 1402 × 962 at x 1921, y 660 | PNG only | `app-store/universal/<locale>/universal.png` |
+
+- Build each as `source/app-store-header-<locale>.html`, `source/app-store-search-result-<locale>.html`, or `source/app-store-universal-<locale>.html` at the exact canvas and render at scale 1.
+- **Two areas.** The store crops these images differently on each device and orientation; only the art safe area is always visible. Put the whole subject there: the hero device or UI crop, and any text. Fill the rest of the canvas with background that can be cut anywhere: the brand's color field, soft shapes, the floating app elements. Never leave the outer area empty or flat-edged, because on wide layouts much of it shows.
+- **Subject.** One focal visual from the campaign: the hero screen on the 3D device, or a large crop of the app's most recognizable component. The safe areas are wide and short (about 5:2 for the header, 2:1 for search results, 3:2 for universal), so tilt or crop the device rather than shrinking a whole upright phone into the band.
+- **Text.** The store shows the app's icon, name, and subtitle next to both placements, so do not repeat them. Use no text, or one line of at most four words in the campaign's headline style, inside the safe area. Apple publishes no figure for where its own interface overlaps the image; that is what the Preview button in App Store Connect is for, so tell the user to check there.
+- **One campaign.** Use the screenshot set's palette, type, and background treatment, so the header, the search result, and frame 1 look like one family. The search results image appears beside competitors: make it the simplest and boldest of the three.
+- **Universal.** Its safe area is a small part of a very large canvas (about a quarter of the width). Choose it only when the user asked for one image for both places, and say that two dedicated images frame the subject better.
+- The same honesty rules apply: every screen shown is a rendered replica of the real app, every claim has evidence, and Apple's badges, logo, and award artwork are never reproduced. Social proof follows the Apple rules from the interview.
+- After export, draw the safe area on each and look at the result (Phase 8).
+- Apple also accepts video (5–30 s) in both places. Storify makes the still images only.
 
 Build each composition as an HTML/CSS/SVG file in `storify/source/` that places the rendered screen image (`../screens/...png`) with an `<img>` tag. Compositions are sized in exact store pixels and rendered at scale 1. Set `overflow: hidden` on `body` when elements bleed off the canvas on purpose. Preserve a shared design system for the whole set (one shared CSS file), but allow individual frames to have different compositions when the story calls for it.
 
@@ -240,6 +261,7 @@ Build each composition as an HTML/CSS/SVG file in `storify/source/` that places 
 Check the official current requirements immediately before exporting. Use `references/store-requirements.md` and `references/store-dimension-profiles.json` as working baselines, not as substitutes for live verification. Current official sources:
 - Apple: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 - Google Play: https://support.google.com/googleplay/android-developer/answer/9866151
+- Apple creative assets (header, search results): https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications
 
 1. Take the device families from the interview answers, checked against the actual app targets, platform manifests, capabilities, and deployment settings. Do not generate watch, TV, car, or XR assets unless the app supports that target. Tablet, iPad, iPhone Duo, and foldable sets are produced when the user chose them or the store requires them for the app's targets.
 2. Create `storify/device-matrix.md` before rendering. For each store/device family, record whether screenshots are required, minimum/maximum count, orientation, exact export dimensions or allowed size range/aspect ratio, format, file-size limit, whether overlays/device frames are allowed, the logical viewport and scale used for the screen replicas, official source URL, and date checked.
@@ -270,6 +292,15 @@ python scripts/validate_store_screenshots.py storify/google-play/feature-graphic
 python scripts/validate_listing.py storify/listing/listing.json
 ```
 
+And the App Store header and search results images, each with a safe-area review copy:
+
+```bash
+python scripts/validate_store_screenshots.py storify/app-store/header/<locale> --profile apple-product-page-header
+python scripts/validate_store_screenshots.py storify/app-store/search-results/<locale> --profile apple-search-results
+python scripts/draw_safe_area.py storify/app-store/header/<locale>/header.png --profile apple-product-page-header -o storify/preview/header-safe-area-<locale>.jpg
+python scripts/draw_safe_area.py storify/app-store/search-results/<locale>/search-result.png --profile apple-search-results -o storify/preview/search-result-safe-area-<locale>.jpg
+```
+
 Use the corresponding profile for every device family and orientation. Profiles containing a list of Apple dimensions accept only one of the official exact sizes; Google profiles enforce the selected exact export canvas plus the live platform constraints encoded in the profile. If the live official requirements change, update the profile JSON first and then validate against the new profile. A legacy `--expected-size` check is not enough to establish store/device compliance.
 
 After the profile check:
@@ -282,6 +313,7 @@ After the profile check:
 - Confirm the floating app elements are real crops of the rendered screens, sit behind the devices and text, and show no personal-looking data.
 - Confirm every social-proof element matches the facts recorded in the brief character for character, and that none appears in a Google Play set unless the user accepted the policy risk.
 - Check the feature graphic at 320 px wide: the name and line are readable, nothing important is near an edge, and it contains none of the content Google's guidance excludes.
+- Open each safe-area review copy from `draw_safe_area.py`: the whole subject and all text are inside the outlined box, and the dimmed area outside it is finished background, with no cut-off text and no empty band. Then look at the header and search results images at 400 px wide: the subject is still recognizable.
 - Re-read every listing field against the evidence table and the legal and policy filter: no unsupported claim, no third-party brand or trademark, no banned wording, no keyword in the Apple keyword field that repeats the name or subtitle.
 - Confirm every row of `submission-checklist.md` has a status, and that everything marked ready exists at the path given.
 - Verify counts at the device-family level, including combined foldable image count and per-locale consistency.
@@ -316,6 +348,8 @@ storify/
 ├── preview/
 │   └── contact-sheet.jpg
 ├── app-store/
+│   ├── header/<locale>/header.png                  # product page header, 3840 × 1646
+│   ├── search-results/<locale>/search-result.png   # search results image, 3840 × 2560
 │   ├── iphone/<locale>/01-hero.png, 02-...png, …
 │   ├── iphone-duo-outer/<locale>/…      # when chosen
 │   ├── iphone-duo-inner/<locale>/…
@@ -357,6 +391,7 @@ Do not claim technical compliance unless validation actually ran and its results
 - **No web access for the competitor study:** ask for competitor names, listing URLs, or an ASO-tool export. Without them, write the listing from the app's own vocabulary, mark the study as not performed, and never describe competitors or search demand from memory.
 - **The user wants a competitor's or other brand's name as a keyword:** explain that both stores prohibit it and that it risks rejection or removal, and leave it out. Offer the generic term for what that product does instead.
 - **The code has no layout for a chosen tablet, iPhone Duo, or foldable size:** render what the code produces at that viewport, tell the user it is the phone layout at a larger width, and let them decide whether to ship that set.
+- **User asks for an App Store "feature graphic", banner, or cover image:** make the product page header and search results images; say that these are Apple's names for them and that they reach people on iOS 27 or iPadOS 27 or later.
 - **User wants a rating, award, or quote but cannot give the exact fact:** leave it out. Do not look for a plausible number.
 - **Unclear feature or claim:** omit it or label it as requiring product confirmation.
 - **Store rules changed:** follow the current official documentation, note the date checked in the validation report, and update the export target accordingly.
@@ -376,4 +411,5 @@ Do not claim technical compliance unless validation actually ran and its results
 - “Do the ASO for this app. Study the competitors and write the App Store name, subtitle, and keywords.”
 - “Add iPhone Duo and iPad screenshots to the set.”
 - “Make the Google Play feature graphic for this app.”
+- “Make the App Store header and search result images for this app.”
 - “Audit these store screenshots and fix the dimensions, typography, and sequence.”

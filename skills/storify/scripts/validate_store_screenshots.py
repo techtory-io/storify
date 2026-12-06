@@ -87,6 +87,7 @@ def main() -> int:
         max_ratio = profile.get("max_side_to_short_side")
         allowed_ratios = profile.get("allowed_aspect_ratios")
         exact_dimensions = profile.get("resolution_type") == "official_accepted_exact_sizes"
+        allowed_extensions = {ext.lower() for ext in profile.get("allowed_extensions", SUPPORTED_EXTENSIONS)}
     else:
         if not args.platform:
             parser.error("--platform is required when --profile is not used")
@@ -100,6 +101,7 @@ def main() -> int:
         max_ratio = 2.3 if platform == "google-play" else None
         allowed_ratios = None
         exact_dimensions = bool(args.expected_size)
+        allowed_extensions = set(SUPPORTED_EXTENSIONS)
 
     if args.max_count is not None:
         max_count = args.max_count
@@ -124,6 +126,13 @@ def main() -> int:
         print(f"Profile: {args.profile} | Allowed export dimensions: {sorted(accepted_sizes)}")
         if not exact_dimensions:
             print("NOTE: This profile's exact canvas is a chosen export target inside official platform limits, not a per-device mandated pixel resolution.")
+        safe = profile.get("art_safe_area")
+        if safe:
+            print(
+                f"NOTE: Key artwork must sit inside the art safe area {safe['width']}x{safe['height']} at "
+                f"(x: {safe['x']}, y: {safe['y']}). This script cannot judge content; "
+                "check it with scripts/draw_safe_area.py."
+            )
     print()
 
     for path in files:
@@ -136,6 +145,8 @@ def main() -> int:
                 size_mb = path.stat().st_size / (1024 * 1024)
                 problems = []
 
+                if path.suffix.lower() not in allowed_extensions:
+                    problems.append(f"file type {path.suffix} is not accepted; use one of: {', '.join(sorted(allowed_extensions))}")
                 if accepted_sizes is not None and image.size not in accepted_sizes:
                     expected = ", ".join(f"{w}x{h}" for w, h in sorted(accepted_sizes))
                     problems.append(f"dimensions are {width}x{height}; profile requires one of: {expected}")

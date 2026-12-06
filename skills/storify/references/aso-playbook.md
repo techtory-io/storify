@@ -103,7 +103,7 @@ What a person sees before they decide, in order of effect:
 3. **First three screenshots.** They appear in search results. Frame 1 states the main benefit with the main keyword; frames 2 and 3 show the core experience. In portrait, three are visible on iPhone search results; a landscape first screenshot shows alone.
 4. **Rating and reviews.** At least 4.4 keeps conversion from dropping. Recommend the native review prompt after a success moment and replies to low-star reviews. Check whether the code already calls the review API and report what you find.
 5. **Video.** App Store preview (15–30 s, autoplays muted) or a Play promo video (YouTube, first 30 s autoplay muted). Provide a shot list built from the same story as the screenshots: the first three seconds show the result, no logo intro, captions because sound is off.
-6. **Feature graphic (Google Play).** See `store-requirements.md`.
+6. **Feature graphic (Google Play), and header and search results images (App Store, iOS 27 or later).** See `store-requirements.md`. The App Store search results image is shown with the app in search, so test it together with the first screenshots.
 7. **Localization.** Translate the listing and the screenshot headlines for each market, with keyword research redone per language: translated keywords are rarely the searched ones.
 8. **Size, price, permissions, privacy labels.** Report anything in the code that will look bad on the listing (large bundle, broad permissions, tracking SDKs that affect the privacy label).
 

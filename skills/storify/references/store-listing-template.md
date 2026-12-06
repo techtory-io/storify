@@ -78,6 +78,9 @@ One table per store. Status is one of: **ready** (file or text produced, with it
 | Screenshots, iPad 13-inch | required if the app runs on iPad | 1–10 |
 | Screenshots, iPad 11-inch and older sizes | optional (scaled from 13-inch) | 1–10 |
 | Screenshots, Mac / Apple TV / Vision Pro / Watch | required if the app runs there | per family |
+| Product page header image | optional, recommended (shown on iOS 27 / iPadOS 27 or later) | 3840 × 1646, PNG, no alpha; key art inside the 1646 × 661 safe area |
+| Search results image | optional, recommended (as above) | 3:2, 1920 × 1280 to 3840 × 2560, PNG or JPEG, no alpha; key art inside the safe area |
+| Universal creative asset | optional, replaces the two above | 5244 × 2950, PNG, no alpha |
 | App previews | optional | up to 3 per size and locale, 15–30 s, ≤ 500 MB |
 | App icon | required (in the build, 1024 × 1024, no alpha) | |
 | Primary category | required | |

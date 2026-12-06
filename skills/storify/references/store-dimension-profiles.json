@@ -1,12 +1,14 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "baseline_checked": "2026-12-06",
-  "notice": "Baseline profiles only. Re-open official store documentation on every production run. Apple profiles are exact accepted resolutions. Google Play phone/tablet/foldable values are chosen export canvases that satisfy official constraints; Google does not prescribe one exact pixel resolution for every handset/tablet model. Graphic profiles (feature graphic, TV banner) are single fixed-size listing images, not screenshot sets.",
+  "notice": "Baseline profiles only. Re-open official store documentation on every production run. Apple profiles are exact accepted resolutions. Google Play phone/tablet/foldable values are chosen export canvases that satisfy official constraints; Google does not prescribe one exact pixel resolution for every handset/tablet model. Graphic profiles (Apple product page header, search results and universal creative assets; Google Play feature graphic and TV banner) are single listing images, not screenshot sets. Their art_safe_area is given in pixels of the first listed dimension, measured from the top-left corner.",
   "sources": {
     "apple": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
     "google_play": "https://support.google.com/googleplay/android-developer/answer/9866151",
     "google_play_listing": "https://support.google.com/googleplay/android-developer/answer/9859152",
-    "apple_previews": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications"
+    "apple_previews": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications",
+    "apple_creative_assets": "https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications",
+    "apple_creative_assets_manage": "https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets"
   },
   "profiles": {
     "apple-iphone-required-portrait": {
@@ -132,6 +134,51 @@
       "max_file_mb": null,
       "must_be_opaque": true,
       "resolution_type": "official_accepted_exact_sizes"
+    },
+    "apple-product-page-header": {
+      "platform": "apple",
+      "kind": "graphic",
+      "target": "App Store product page header image, 21:9 (optional creative asset, iOS 27 / iPadOS 27 or later)",
+      "dimensions": [[3840, 1646]],
+      "min_count": 1,
+      "max_count": 1,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "allowed_extensions": [".png"],
+      "art_safe_area": {"x": 1097, "y": 493, "width": 1646, "height": 661},
+      "resolution_type": "official_accepted_exact_sizes",
+      "note": "PNG only. Key artwork stays inside the art safe area; background art fills the whole canvas."
+    },
+    "apple-search-results": {
+      "platform": "apple",
+      "kind": "graphic",
+      "target": "App Store search results image, 3:2 (optional creative asset, iOS 27 / iPadOS 27 or later)",
+      "dimensions": [[3840, 2560]],
+      "min_count": 1,
+      "max_count": 1,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "allowed_extensions": [".png", ".jpg", ".jpeg"],
+      "min_side": 1280,
+      "max_side": 3840,
+      "allowed_aspect_ratios": [[3, 2]],
+      "art_safe_area": {"x": 836, "y": 765, "width": 2168, "height": 1030},
+      "resolution_type": "chosen_export_canvas_within_official_constraints",
+      "note": "Apple accepts 3:2 from 1920 x 1280 to 3840 x 2560. Storify exports the maximum; the art safe area is Apple's figure for that size."
+    },
+    "apple-universal-creative-asset": {
+      "platform": "apple",
+      "kind": "graphic",
+      "target": "App Store universal creative asset, 16:9, one image used for both the product page header and search results (optional, iOS 27 / iPadOS 27 or later)",
+      "dimensions": [[5244, 2950]],
+      "min_count": 1,
+      "max_count": 1,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "allowed_extensions": [".png"],
+      "art_safe_area": {"x": 1921, "y": 660, "width": 1402, "height": 962},
+      "resolution_type": "official_accepted_exact_sizes",
+      "note": "PNG only. Alternative to separate header and search results images."
     },
     "google-play-phone-portrait": {
       "platform": "google-play",

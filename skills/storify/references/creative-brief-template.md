@@ -17,6 +17,7 @@
 - Listing scope (full package / text without web research / graphics only):
 - Launch countries:
 - Google Play feature graphic: yes / no
+- App Store header and search results images (two dedicated / one universal / header only / none):
 
 ## Creative choices (from the interview)
 - Device style (3D / flat / frameless):

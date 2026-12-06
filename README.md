@@ -1,10 +1,10 @@
-# Storify — App Store & Google Play screenshots, feature graphic, and ASO listing generator for Claude Code
+# Storify — App Store & Google Play screenshots, header and search result images, feature graphic, and ASO listing generator for Claude Code
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-2.2.0-informational)
+![Version](https://img.shields.io/badge/version-2.3.0-informational)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 
-**Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the Google Play feature graphic, and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
+**Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
 
 Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, study your competitors and the keywords people search for, write the listing text, design a screenshot campaign and feature graphic around your brand, export every size you choose, validate the files and the text against the store rules, and delete the temporary code.
 
@@ -67,7 +67,7 @@ Storify writes everything to `storify/` in your project.
 | 3. Research and write the listing | Studies 5–8 real competitors on both stores, builds a scored keyword table, screens out competitor brands and trademarks, and writes the App Store name, subtitle, keyword field, promotional text, and description and the Google Play title, short and full description, and tag proposals. |
 | 4. Plan the story | Picks 5–7 frames that each make one point, and writes short, benefit-led headlines using the terms people search for, backed by evidence in the code. Sets a strict visual hierarchy: one dominant headline, the screen as proof, one supporting line. |
 | 5. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
-| 6. Art direct | Designs the Google Play feature graphic (1024×500) and composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
+| 6. Art direct | Designs the App Store product page header (3840×1646) and search results image (3840×2560), keeping the subject inside Apple's art safe areas, and the Google Play feature graphic (1024×500), and composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
 | 7. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
 | 8. Validate | Checks every file against a named store/device profile, checks the listing text against character limits and metadata-policy patterns, and builds a contact sheet for review. |
 | 9. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
@@ -100,6 +100,8 @@ storify/
 ├── screens/                 # app screens rendered from code, at device resolution
 ├── source/                  # editable HTML/CSS/SVG store compositions and the showcase kit
 ├── preview/contact-sheet.jpg
+├── app-store/header/<locale>/header.png                  # product page header
+├── app-store/search-results/<locale>/search-result.png   # search results image
 ├── app-store/iphone/<locale>/01-hero.png, 02-...png
 ├── app-store/iphone-duo-outer/, iphone-duo-inner/, ipad-13/   # when chosen
 ├── google-play/feature-graphic/<locale>/feature-graphic.png
@@ -168,6 +170,9 @@ Storify ships with these validation profiles. Run `--list-profiles` (see [below]
 | App Store | iPhone Duo, inner display | 2007×2853 | 1–10 |
 | App Store | iPad 13-inch | 2064×2752 or 2048×2732 | 1–10 |
 | App Store | iPad 11-inch | 1668×2420 and four other accepted sizes | 1–10 |
+| App Store | Product page header (optional, iOS 27+) | 3840×1646, PNG | 1 |
+| App Store | Search results image (optional, iOS 27+) | 3840×2560, 3:2 | 1 |
+| App Store | Universal creative asset (instead of the two above) | 5244×2950, PNG | 1 |
 | Google Play | Feature graphic (required) | 1024×500 | 1 |
 | Google Play | Phone | 1080×1920 | 2–8 |
 | Google Play | 7-inch tablet | 1080×1920 | 4–8 |
@@ -180,11 +185,12 @@ Storify ships with these validation profiles. Run `--list-profiles` (see [below]
 
 Landscape profiles exist for every iPhone and iPad family and for Google Play phone and tablets. Apple requires the iPhone Duo sizes from April 2027 for apps built with the iOS 27.1 SDK or later. Google Play files are limited to 8 MB each.
 
-Apple sizes are official accepted resolutions. Google Play sizes are canvases chosen to fit Google's allowed ranges, since Google does not mandate one exact resolution per device.
+Apple sizes are official accepted resolutions; for the search results image Apple accepts 3:2 from 1920×1280 to 3840×2560 and Storify exports the largest. The header, search results, and universal images each have an art safe area that the validator reports and `draw_safe_area.py` draws for review. Google Play sizes are canvases chosen to fit Google's allowed ranges, since Google does not mandate one exact resolution per device.
 
 These profiles are baselines last checked on 2026-12-06. Store rules change, so Storify re-checks the official pages before each production export:
 
 - [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
+- [Apple creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications) (header and search results)
 - [Google Play preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151)
 
 ## Requirements
@@ -219,7 +225,11 @@ python skills/storify/scripts/validate_store_screenshots.py path/to/screenshots 
 python skills/storify/scripts/make_contact_sheet.py path/to/screenshots --output contact-sheet.jpg --columns 3
 ```
 
-The validator checks image count, exact pixel dimensions, file size, and that no image has an alpha channel.
+```bash
+python skills/storify/scripts/draw_safe_area.py path/to/header.png --profile apple-product-page-header -o header-safe-area.jpg
+```
+
+The validator checks image count, exact pixel dimensions, file type, file size, and that no image has an alpha channel. `draw_safe_area.py` writes a review copy of an App Store header, search results, or universal image with Apple's art safe area outlined.
 
 ```bash
 python skills/storify/scripts/validate_listing.py path/to/listing.json
@@ -249,7 +259,7 @@ From your app's own vocabulary, the titles and descriptions of the competitors t
 It asks. If your code has tablet or adaptive layouts, Storify recommends them and renders those layouts. If it has none, it tells you the tablet set would show the phone layout at tablet width and lets you decide.
 
 **Does it make an App Store feature graphic?**
-No, because the App Store has none. The feature graphic is a Google Play asset. For the App Store, Storify can draft in-app event text and custom product page ideas instead.
+The App Store has no feature graphic, but since iOS 27 it has two similar optional images: the product page header and the search results image. Storify makes both (or one universal image for both places) and keeps the subject inside Apple's art safe areas. It makes still images, not the video versions.
 
 **Which frameworks are supported?**
 Any project whose UI is defined in code: SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, and others. Storify reads the code instead of running it, so the framework and language do not matter.
