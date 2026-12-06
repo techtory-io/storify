@@ -1,7 +1,7 @@
 {
   "name": "storify",
   "displayName": "Storify",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Turn any app codebase into an artistic, technically validated App Store and Google Play screenshot campaign by rendering the screens from source code. No simulator, emulator, device, or build required.",
   "license": "MIT",
   "keywords": [
