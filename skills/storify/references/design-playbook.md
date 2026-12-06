@@ -34,7 +34,20 @@ Develop at least two internally distinct directions before choosing a final camp
 
 Choose based on the actual brand and audience rather than forcing all apps into one direction.
 
+## Making the set eye-catching
+
+A set that is correct but plain loses the scroll. After the story is right, push the presentation:
+
+- **Scale.** Make the headline or the device much bigger than feels safe. Let devices bleed off the canvas and overlap the headline zone.
+- **Depth.** Use the kit's 3D device and a soft shadow, and scatter blurred pieces of the app's own UI in the background at different sizes and blur levels (`.sk-float`), so the frame is not a flat poster.
+- **Angle.** Showcase frames tilt devices 45° in the plane of the canvas (see `showcase-kit.md`). Story frames can use a gentle turn (`sk-pose-hero`) or stay straight when the screen detail matters.
+- **Color.** Commit to the brand's strongest color as a full field, with one contrasting accent. Avoid pale, evenly lit backgrounds on every frame.
+- **Rhythm.** Alternate dark and light frames, device left and right, close crop and full device. The opening hero and the multi-screen showcase should look different from every story frame.
+- **Proof.** When the user supplied them, a laurel or rating near the headline of the opening hero adds credibility at thumbnail size. Apple sets only, unless the user accepted the Google Play policy risk.
+
 ## Typography and legibility
+
+The full rules for reading order, headline copy, keywords, type sizes, color roles, and placement are in `hierarchy-and-copy.md`. In short:
 
 - Keep the headline short enough to read in a quick scroll.
 - Use no more than two type families unless the product's identity clearly uses more.
@@ -50,11 +63,13 @@ Choose based on the actual brand and audience rather than forcing all apps into 
 - Make every frame add a new piece of information.
 - Alternate compositions and crops without losing campaign consistency.
 - Avoid making every screenshot a centered phone mockup with a headline above it.
+- Open with the hero showcase frame unless the user asked otherwise; it is the thumbnail shown in search results.
 - The final frame should add value, not merely repeat the app name.
 
 ## Product authenticity
 
 - The rendered screen is evidence. It must match the code; never alter it in the composition to change functionality.
+- Featured badges, ratings, counts, and quotes are printed exactly as the user supplied them in the creative interview, outside the device screen, never inside the app UI.
 - Do not insert fabricated notifications, ratings, charts, transaction values, user avatars, messages, achievements, or health data.
 - Synthetic demo data is acceptable only when it accurately reflects supported functionality and is clearly non-personal.
 - If a chart or data visualization is shown, verify the labels and values come from a repository fixture or a documented synthetic dataset, and that the drawing matches them.
@@ -66,7 +81,8 @@ Choose based on the actual brand and audience rather than forcing all apps into 
 - Decorative gradients unrelated to the app's identity.
 - Screens that are too small to read.
 - Repeated layouts that make a set feel templated.
-- Claims such as “#1”, “best”, “award-winning”, guaranteed results, or unverified user counts.
+- Claims such as “#1”, “best”, “award-winning”, guaranteed results, or user counts that the user did not supply with a source.
+- Any award, rating, testimonial, or download count in a Google Play set.
 - Screens, controls, or states that are not in the current code.
 - Tiny legal disclaimers, misleading before/after comparisons, or unclear feature descriptions.
 - UI crops that remove the context needed to understand the feature.
@@ -79,3 +95,4 @@ Choose based on the actual brand and audience rather than forcing all apps into 
 - Does the set feel like one brand but not seven copies of one layout?
 - Is every claim traceable to product evidence?
 - Does the artwork still work at a small store-listing size?
+- Would the first frame stop someone scrolling past it?

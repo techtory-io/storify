@@ -59,7 +59,8 @@ Official source: https://support.google.com/googleplay/android-developer/answer/
 
 - Screenshots must accurately depict the current in-app/in-game experience. Storify's screens are rendered from source code, so this depends on replica fidelity: the user should compare them with the real app before submitting.
 - Use taglines only when necessary and keep extra text minimal.
-- Do not claim rankings, awards, store performance, or price/promotional claims.
+- Do not claim rankings, awards, store performance, or price/promotional claims. Google's Metadata policy (https://support.google.com/googleplay/android-developer/answer/9898842) also lists user testimonials and award or ranking imagery as violations, so Storify keeps featured badges, ratings, counts, and review quotes out of Google Play sets by default.
+- Apple has no equivalent blanket rule for screenshots, but every claim must be accurate and current, and Apple's own badges, logos, and award artwork must not be reproduced.
 - Localize extra overlay copy for each target language.
 - Avoid stretched, blurry, or distorted imagery, inappropriate third-party marks, and unnecessary device imagery/store badges.
 - Create useful alt text; Google recommends 140 characters or fewer.

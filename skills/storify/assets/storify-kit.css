@@ -1,0 +1,152 @@
+/* Storify showcase kit: 3D device, featured laurel, rating row.
+   Pair with storify-kit.js. See references/showcase-kit.md. */
+
+/* ---- Device ------------------------------------------------------------ */
+
+.sk-device {
+  --sk-rx: 0deg;          /* tip top edge away (+) or toward the viewer (-) */
+  --sk-ry: 0deg;          /* turn: + shows the left band, - shows the right band */
+  --sk-rz: 0deg;          /* in-plane tilt */
+  --sk-perspective: 2600px;
+  --sk-shadow: rgba(0, 0, 0, 0.42);
+  position: relative;
+  flex: none;
+  transform-style: preserve-3d;
+  transform: perspective(var(--sk-perspective)) rotateZ(var(--sk-rz)) rotateX(var(--sk-rx)) rotateY(var(--sk-ry));
+}
+
+/* Ready-made poses. Override any angle with the custom properties above. */
+.sk-pose-left   { --sk-ry: 45deg;  --sk-rx: 6deg;  --sk-rz: -3deg; }
+.sk-pose-right  { --sk-ry: -45deg; --sk-rx: 6deg;  --sk-rz: 3deg; }
+.sk-pose-hero   { --sk-ry: -32deg; --sk-rx: 14deg; --sk-rz: 9deg; }
+.sk-pose-iso    { --sk-ry: -38deg; --sk-rx: 38deg; --sk-rz: 28deg; }
+.sk-pose-tilt        { --sk-rz: -45deg; }                               /* flat, top leaning left  */
+.sk-pose-tilt-right  { --sk-rz: 45deg; }                                /* flat, top leaning right */
+.sk-pose-tilt-depth  { --sk-rz: -45deg; --sk-rx: 10deg; --sk-ry: -12deg; } /* 45° tilt with a hint of the band */
+.sk-pose-flat   { --sk-ry: 0deg; --sk-rx: 0deg; --sk-rz: 0deg; }
+
+.sk-device img.sk-source { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.sk-body,
+.sk-face,
+.sk-back,
+.sk-shadow,
+.sk-strip { position: absolute; left: 0; top: 0; }
+
+.sk-body { width: 100%; height: 100%; transform-style: preserve-3d; }
+
+.sk-face,
+.sk-back { width: 100%; height: 100%; }
+
+.sk-face { transform: translateZ(0.01px); overflow: hidden; }
+
+.sk-shadow { background: var(--sk-shadow); }
+
+.sk-strip { transform-origin: 0 0; }
+
+.sk-screen { position: absolute; overflow: hidden; background: #000; }
+
+.sk-shot { display: block; width: 100%; height: 100%; }
+
+.sk-cutout { position: absolute; background: #000; }
+
+.sk-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(255, 255, 255, 0) 40%);
+}
+
+/* Frameless: the screen alone as a rounded card. */
+.sk-style-none .sk-face { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+
+/* ---- Floating app elements ---------------------------------------------- */
+
+.sk-float {
+  --sk-blur: 10px;
+  --sk-rot: 0deg;
+  --sk-float-opacity: 0.85;
+  position: absolute;
+  background-repeat: no-repeat;
+  border-radius: 8%/ 8%;
+  opacity: var(--sk-float-opacity);
+  filter: blur(var(--sk-blur)) drop-shadow(0 30px 50px rgba(0, 0, 0, 0.22));
+  transform: rotate(var(--sk-rot));
+}
+
+.sk-float img.sk-source { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* Depth presets. Small, soft and faint reads as far away; large and only
+   lightly blurred reads as just behind the device. Set the width yourself. */
+.sk-float-far  { --sk-blur: 16px; --sk-float-opacity: 0.5; }
+.sk-float-mid  { --sk-blur: 9px;  --sk-float-opacity: 0.75; }
+.sk-float-near { --sk-blur: 4px;  --sk-float-opacity: 0.92; }
+
+/* ---- Featured laurel --------------------------------------------------- */
+
+.sk-laurel {
+  --sk-laurel-size: 120px;       /* height of the branches */
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--sk-laurel-size) * 0.1);
+  color: inherit;
+  line-height: 1.12;
+}
+
+.sk-laurel-branch { height: var(--sk-laurel-size); width: auto; flex: none; }
+.sk-laurel-branch:last-child { transform: scaleX(-1); }
+
+.sk-laurel-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: calc(var(--sk-laurel-size) * 0.05); }
+.sk-laurel-kicker { font-size: calc(var(--sk-laurel-size) * 0.15); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.78; }
+.sk-laurel-title { font-size: calc(var(--sk-laurel-size) * 0.3); font-weight: 800; letter-spacing: -0.01em; }
+.sk-laurel-sub { font-size: calc(var(--sk-laurel-size) * 0.17); font-weight: 500; opacity: 0.78; }
+
+/* ---- Rating ------------------------------------------------------------ */
+
+.sk-rating {
+  --sk-rating-size: 44px;        /* star size */
+  --sk-star: #ffb400;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--sk-rating-size) * 0.35);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sk-rating-value { font-size: calc(var(--sk-rating-size) * 1.25); font-weight: 800; letter-spacing: -0.02em; }
+.sk-rating-count { font-size: calc(var(--sk-rating-size) * 0.62); font-weight: 500; opacity: 0.75; }
+
+.sk-rating-stars { position: relative; display: inline-block; white-space: nowrap; line-height: 0; }
+.sk-rating-stars svg { width: var(--sk-rating-size); height: var(--sk-rating-size); flex: none; }
+.sk-rating-base,
+.sk-rating-fill { display: flex; }
+.sk-rating-base { color: currentColor; opacity: 0.22; }
+.sk-rating-fill { position: absolute; left: 0; top: 0; overflow: hidden; color: var(--sk-star); }
+
+/* ---- Type scale ---------------------------------------------------------
+   Sized in vw: a composition's viewport is the canvas, so the hierarchy holds
+   on every export size. See references/hierarchy-and-copy.md. Set font-family
+   and the three colors on body. */
+
+body {
+  --sk-ink: currentColor;        /* text color */
+  --sk-accent: currentColor;     /* the one emphasis color */
+  --sk-type: 1;                  /* global multiplier */
+}
+body.sk-landscape { --sk-type: 0.6; }
+
+.sk-h1,
+.sk-sub,
+.sk-kicker,
+.sk-note { margin: 0; color: var(--sk-ink); text-wrap: balance; }
+
+.sk-h1 { font-size: calc(12vw * var(--sk-type)); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+.sk-h1.sk-h1-long { font-size: calc(9.5vw * var(--sk-type)); letter-spacing: -0.03em; line-height: 1.02; }
+.sk-sub { font-size: calc(4.4vw * var(--sk-type)); font-weight: 500; letter-spacing: -0.005em; line-height: 1.25; opacity: 0.74; }
+.sk-kicker { font-size: calc(2.9vw * var(--sk-type)); font-weight: 700; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; opacity: 0.74; }
+.sk-note { font-size: calc(2.9vw * var(--sk-type)); font-weight: 600; line-height: 1.25; opacity: 0.8; }
+.sk-accent { color: var(--sk-accent); opacity: 1; }
+
+/* Text block with the standard safe margins; children are spaced by rhythm. */
+.sk-copy { position: relative; padding: 5.5vh 7.5vw 0; display: flex; flex-direction: column; gap: 2.2vw; }
+.sk-copy.sk-center { align-items: center; text-align: center; }

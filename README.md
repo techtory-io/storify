@@ -63,12 +63,13 @@ Storify writes everything to `output/store-screenshots/` in your project.
 | Step | What happens |
 | --- | --- |
 | 1. Understand | Reads manifests, navigation, screens, strings, and theme files to find the features your app really ships. |
-| 2. Plan the story | Picks 5–7 frames that each make one point, and writes short headlines backed by evidence in the code. |
-| 3. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
-| 4. Art direct | Composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo. |
-| 5. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
-| 6. Validate | Checks every file against a named store/device profile and builds a contact sheet for review. |
-| 7. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
+| 2. Ask you | Runs a short creative interview: device style (realistic 3D phone, flat frame, or frameless), visual mood, background, how many 45° showcase frames, and whether the app has been featured or has a rating worth showing. |
+| 3. Plan the story | Picks 5–7 frames that each make one point, and writes short, benefit-led headlines using the terms people search for, backed by evidence in the code. Sets a strict visual hierarchy: one dominant headline, the screen as proof, one supporting line. |
+| 4. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
+| 5. Art direct | Composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
+| 6. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
+| 7. Validate | Checks every file against a named store/device profile and builds a contact sheet for review. |
+| 8. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
 
 ## How screens are made
 
@@ -90,11 +91,17 @@ output/store-screenshots/
 ├── alt-text.md              # alt text for each screenshot
 ├── validation-report.md     # pass/fail per device profile
 ├── screens/                 # app screens rendered from code, at device resolution
-├── source/                  # editable HTML/CSS/SVG store compositions
+├── source/                  # editable HTML/CSS/SVG store compositions and the showcase kit
 ├── preview/contact-sheet.jpg
-├── app-store/iphone/<locale>/01-...jpg
-└── google-play/phone/<locale>/01-...png
+├── app-store/iphone/<locale>/01-hero.png, 02-...png
+└── google-play/phone/<locale>/01-hero.png, 02-...png
 ```
+
+Each store/device/locale folder contains the story frames and its own showcase frames: an opening hero with one device tilted 45°, and a multi-screen frame, by default.
+
+### Featured badges and ratings
+
+Storify cannot see your store listing, so it asks. If the app has been featured or you want the rating shown, give the exact wording and figures and Storify prints them as supplied. It never estimates them. They go in the App Store set only by default, because Google Play's policy does not allow awards, rankings, ratings, testimonials, or download counts in screenshots.
 
 iPad, tablet, foldable, landscape, and extra-locale folders are added when your app supports them or you ask for them.
 
@@ -102,6 +109,10 @@ iPad, tablet, foldable, landscape, and extra-locale folders are added when your 
 
 ```text
 /storify:storify this Expo app for the App Store and Google Play
+```
+
+```text
+Storify this app. We were App of the Day in March and we're at 4.8 stars, show that.
 ```
 
 ```text
@@ -179,7 +190,7 @@ The validator checks image count, exact pixel dimensions, file size, and that no
 
 - **Replicate, never invent.** Every screen is a translation of your real code. Storify never adds a screen, control, chart, metric, or testimonial that the code does not contain.
 - **Honest about the method.** The report says the screens were rendered from code and lists every approximation, so you can check them against the real app.
-- **No unsupported claims.** Every headline must be backed by the code, the shipped UI, or something you provided. No invented ratings, awards, or user counts.
+- **No unsupported claims.** Every headline must be backed by the code, the shipped UI, or something you provided. Ratings, awards, and user counts appear only when you supply the exact facts.
 - **Your brand, not a template.** Compositions are built from your app's actual palette, typography, and assets.
 - **Your project stays safe.** Replica code lives in a temporary work folder and is deleted at the end. Storify does not modify app source, commit, change dependencies, touch production accounts, or upload to the stores without your permission.
 - **No approval promises.** Storify checks the published technical requirements. Only Apple and Google decide what gets accepted.
