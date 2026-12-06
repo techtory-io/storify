@@ -4,7 +4,7 @@
 Requires Pillow: python -m pip install Pillow
 
 Example:
-  python scripts/make_contact_sheet.py output/google-play/phone/en --output output/store-screenshots/preview/contact-sheet.jpg
+  python scripts/make_contact_sheet.py storify/google-play/phone/en --output storify/preview/contact-sheet.jpg
 """
 
 from __future__ import annotations

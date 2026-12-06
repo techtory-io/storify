@@ -1,12 +1,12 @@
-# Storify — App Store & Google Play screenshot generator for Claude Code
+# Storify — App Store & Google Play screenshots, feature graphic, and ASO listing generator for Claude Code
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-2.0.0-informational)
+![Version](https://img.shields.io/badge/version-2.2.0-informational)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 
-**Storify is a Claude Code plugin that turns your app's codebase into a finished set of store screenshots for the Apple App Store and Google Play, without running the app.**
+**Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the Google Play feature graphic, and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
 
-Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, design a screenshot campaign around your brand, export every required size, validate the files against the store rules, and delete the temporary code.
+Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, study your competitors and the keywords people search for, write the listing text, design a screenshot campaign and feature graphic around your brand, export every size you choose, validate the files and the text against the store rules, and delete the temporary code.
 
 There is no simulator, emulator, device, Xcode, Android Studio, or app build involved. That makes it work for any codebase (SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, and others) on any machine with Python and a Chromium-based browser.
 
@@ -56,20 +56,21 @@ Plain language works too:
 Let's storify the codebase.
 ```
 
-Storify writes everything to `output/store-screenshots/` in your project.
+Storify writes everything to `storify/` in your project.
 
 ## What Storify does
 
 | Step | What happens |
 | --- | --- |
 | 1. Understand | Reads manifests, navigation, screens, strings, and theme files to find the features your app really ships. |
-| 2. Ask you | Runs a short creative interview: device style (realistic 3D phone, flat frame, or frameless), visual mood, background, how many 45° showcase frames, and whether the app has been featured or has a rating worth showing. |
-| 3. Plan the story | Picks 5–7 frames that each make one point, and writes short, benefit-led headlines using the terms people search for, backed by evidence in the code. Sets a strict visual hierarchy: one dominant headline, the screen as proof, one supporting line. |
-| 4. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
-| 5. Art direct | Composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
-| 6. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
-| 7. Validate | Checks every file against a named store/device profile and builds a contact sheet for review. |
-| 8. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
+| 2. Ask you | Runs a short creative interview: device style (realistic 3D phone, flat frame, or frameless), visual mood, background, how many 45° showcase frames, and whether the app has been featured or has a rating worth showing, and which devices to cover: Android tablets (7-inch, 10-inch), Chromebook, foldables, iPhone large display, iPhone Duo, iPad. |
+| 3. Research and write the listing | Studies 5–8 real competitors on both stores, builds a scored keyword table, screens out competitor brands and trademarks, and writes the App Store name, subtitle, keyword field, promotional text, and description and the Google Play title, short and full description, and tag proposals. |
+| 4. Plan the story | Picks 5–7 frames that each make one point, and writes short, benefit-led headlines using the terms people search for, backed by evidence in the code. Sets a strict visual hierarchy: one dominant headline, the screen as proof, one supporting line. |
+| 5. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
+| 6. Art direct | Designs the Google Play feature graphic (1024×500) and composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
+| 7. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
+| 8. Validate | Checks every file against a named store/device profile, checks the listing text against character limits and metadata-policy patterns, and builds a contact sheet for review. |
+| 9. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
 
 ## How screens are made
 
@@ -84,8 +85,14 @@ Demo content comes from fixtures, previews, and mock data already in your reposi
 ## What you get
 
 ```text
-output/store-screenshots/
+storify/
 ├── creative-brief.md        # app summary, brand references, screenshot sequence
+├── listing/
+│   ├── aso-research.md      # competitors, scored keyword table, dropped terms, test plan
+│   ├── listing.json         # every text field, machine-checked
+│   ├── app-store-<locale>.md      # name, subtitle, keywords, promo text, description
+│   ├── google-play-<locale>.md    # title, short + full description, category, tags
+│   └── submission-checklist.md    # every required and optional item, with status
 ├── device-matrix.md         # each store/device target and its exact dimensions
 ├── evidence-map.md          # every headline and screen traced to source files, plus approximations
 ├── alt-text.md              # alt text for each screenshot
@@ -94,16 +101,26 @@ output/store-screenshots/
 ├── source/                  # editable HTML/CSS/SVG store compositions and the showcase kit
 ├── preview/contact-sheet.jpg
 ├── app-store/iphone/<locale>/01-hero.png, 02-...png
-└── google-play/phone/<locale>/01-hero.png, 02-...png
+├── app-store/iphone-duo-outer/, iphone-duo-inner/, ipad-13/   # when chosen
+├── google-play/feature-graphic/<locale>/feature-graphic.png
+├── google-play/phone/<locale>/01-hero.png, 02-...png
+└── google-play/tablet-7/, tablet-10/, foldable/               # when chosen
 ```
 
 Each store/device/locale folder contains the story frames and its own showcase frames: an opening hero with one device tilted 45°, and a multi-screen frame, by default.
+
+### Listing text and ASO
+
+Storify fetches real competitor listings from both stores for your launch countries, then builds a keyword table scored on relevance, demand evidence, and competition. It does not invent search volumes: without data from an ASO tool, demand is described as inferred, and you can hand it an export from your own tool for real figures. Competitor brand names and third-party trademarks are never used in any field, including Apple's hidden keyword field, because both stores prohibit it. The trademark check is a screening step, not legal advice.
+
+### Devices
+
+Storify asks which devices you want before it designs anything, and tells you what your code supports. iPhone medium display is always produced because Apple requires it. Tablets, Chromebook, foldables, iPhone large display, iPhone Duo (outer and inner display), and iPad are produced when you choose them or when the store requires them for your app. Each size is rendered from the layout your code defines for that width, never from a stretched phone image.
 
 ### Featured badges and ratings
 
 Storify cannot see your store listing, so it asks. If the app has been featured or you want the rating shown, give the exact wording and figures and Storify prints them as supplied. It never estimates them. They go in the App Store set only by default, because Google Play's policy does not allow awards, rankings, ratings, testimonials, or download counts in screenshots.
 
-iPad, tablet, foldable, landscape, and extra-locale folders are added when your app supports them or you ask for them.
 
 ## Example prompts
 
@@ -113,6 +130,18 @@ iPad, tablet, foldable, landscape, and extra-locale folders are added when your 
 
 ```text
 Storify this app. We were App of the Day in March and we're at 4.8 stars, show that.
+```
+
+```text
+Storify this app with the full listing: keywords, description, tags, feature graphic, phone and tablet screenshots.
+```
+
+```text
+Do the ASO for this app. Study the competitors and write the App Store name, subtitle, and keywords.
+```
+
+```text
+Add iPhone Duo and iPad screenshots to the set.
 ```
 
 ```text
@@ -135,15 +164,21 @@ Storify ships with these validation profiles. Run `--list-profiles` (see [below]
 | --- | --- | --- | --- |
 | App Store | iPhone, medium display (required) | 1206×2622 or 1179×2556 | 1–10 |
 | App Store | iPhone, large display | 1320×2868, 1290×2796, or 1260×2736 | 1–10 |
+| App Store | iPhone Duo, outer display | 1398×2034 | 1–10 |
+| App Store | iPhone Duo, inner display | 2007×2853 | 1–10 |
 | App Store | iPad 13-inch | 2064×2752 or 2048×2732 | 1–10 |
+| App Store | iPad 11-inch | 1668×2420 and four other accepted sizes | 1–10 |
+| Google Play | Feature graphic (required) | 1024×500 | 1 |
 | Google Play | Phone | 1080×1920 | 2–8 |
-| Google Play | Tablet / Chromebook | 1440×2560 | 4–8 |
+| Google Play | 7-inch tablet | 1080×1920 | 4–8 |
+| Google Play | 10-inch tablet / Chromebook | 1440×2560 | 4–8 |
 | Google Play | Foldable, inner square | 1600×1600 | 1–8 |
 | Google Play | Foldable, inner wide | 1920×1440 | 1–8 |
 | Google Play | Foldable, outer | 1200×1920 | 1–8 |
 | Google Play | Wear OS | 512×512 | 1–8 |
+| Google Play | Android TV banner | 1280×720 | 1 |
 
-Landscape profiles exist for iPhone (medium display), iPad, and Google Play phone and tablet. Google Play files are limited to 8 MB each.
+Landscape profiles exist for every iPhone and iPad family and for Google Play phone and tablets. Apple requires the iPhone Duo sizes from April 2027 for apps built with the iOS 27.1 SDK or later. Google Play files are limited to 8 MB each.
 
 Apple sizes are official accepted resolutions. Google Play sizes are canvases chosen to fit Google's allowed ranges, since Google does not mandate one exact resolution per device.
 
@@ -186,11 +221,18 @@ python skills/storify/scripts/make_contact_sheet.py path/to/screenshots --output
 
 The validator checks image count, exact pixel dimensions, file size, and that no image has an alpha channel.
 
+```bash
+python skills/storify/scripts/validate_listing.py path/to/listing.json
+```
+
+The listing checker needs no dependencies. It checks every field against the store character limits and flags wasted or repeated App Store keywords, wording Google's metadata policy excludes, emoji in titles, keyword stuffing, and more than five tags.
+
 ## Principles
 
 - **Replicate, never invent.** Every screen is a translation of your real code. Storify never adds a screen, control, chart, metric, or testimonial that the code does not contain.
 - **Honest about the method.** The report says the screens were rendered from code and lists every approximation, so you can check them against the real app.
 - **No unsupported claims.** Every headline must be backed by the code, the shipped UI, or something you provided. Ratings, awards, and user counts appear only when you supply the exact facts.
+- **Honest research.** Competitor facts come from store pages fetched during the run. Search volumes and ranks are never made up, and other companies' brand names are never used as keywords.
 - **Your brand, not a template.** Compositions are built from your app's actual palette, typography, and assets.
 - **Your project stays safe.** Replica code lives in a temporary work folder and is deleted at the end. Storify does not modify app source, commit, change dependencies, touch production accounts, or upload to the stores without your permission.
 - **No approval promises.** Storify checks the published technical requirements. Only Apple and Google decide what gets accepted.
@@ -198,7 +240,16 @@ The validator checks image count, exact pixel dimensions, file size, and that no
 ## FAQ
 
 **Does Storify upload screenshots to App Store Connect or Google Play Console?**
-No. It produces the files and a validation report. You upload them.
+No. It produces the files, the listing text laid out for copy-paste, and a validation report. You upload them.
+
+**Where do the keywords come from?**
+From your app's own vocabulary, the titles and descriptions of the competitors that rank for your search phrases, and store search suggestions. Each term is kept only if a feature in your code makes it true. If Storify has no web access, it asks you for competitor names or an ASO-tool export and says so in the report.
+
+**Does it make tablet screenshots?**
+It asks. If your code has tablet or adaptive layouts, Storify recommends them and renders those layouts. If it has none, it tells you the tablet set would show the phone layout at tablet width and lets you decide.
+
+**Does it make an App Store feature graphic?**
+No, because the App Store has none. The feature graphic is a Google Play asset. For the App Store, Storify can draft in-app event text and custom product page ideas instead.
 
 **Which frameworks are supported?**
 Any project whose UI is defined in code: SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, and others. Storify reads the code instead of running it, so the framework and language do not matter.
@@ -219,10 +270,10 @@ Screens whose content only exists at runtime: server-driven UI, remote web views
 Yes. Drop genuine screenshots into the conversation or ask for device captures explicitly. Storify uses them in place of the rendered screens.
 
 **Can I edit the designs afterwards?**
-Yes. The editable HTML/CSS/SVG store compositions are in `output/store-screenshots/source/`. Only the temporary screen replicas are deleted; ask Storify to keep them if you want them too.
+Yes. The editable HTML/CSS/SVG store compositions are in `storify/source/`. Only the temporary screen replicas are deleted; ask Storify to keep them if you want them too.
 
 **Will it change my app's code?**
-No. Storify only reads your code. Everything it writes goes under `output/store-screenshots/`.
+No. Storify only reads your code. Everything it writes goes under `storify/`.
 
 ## Updating and uninstalling
 

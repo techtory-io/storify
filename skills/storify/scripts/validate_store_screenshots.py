@@ -5,7 +5,7 @@ Requires Pillow: python -m pip install Pillow
 
 Examples:
   python scripts/validate_store_screenshots.py --list-profiles
-  python scripts/validate_store_screenshots.py output/store-screenshots/app-store/iphone/en --profile apple-iphone-required-portrait
+  python scripts/validate_store_screenshots.py storify/app-store/iphone/en --profile apple-iphone-required-portrait
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ def main() -> int:
         must_be_opaque = True
         min_side = 320 if platform == "google-play" else None
         max_side = 3840 if platform == "google-play" else None
-        max_ratio = 2.0 if platform == "google-play" else None
+        max_ratio = 2.3 if platform == "google-play" else None
         allowed_ratios = None
         exact_dimensions = bool(args.expected_size)
 

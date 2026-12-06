@@ -2,7 +2,7 @@
 
 `assets/storify-kit.css` and `assets/storify-kit.js` draw the presentation elements that make a set eye-catching: a realistic 3D device that can be tilted or turned to any angle, blurred app components floating in the background, a featured laurel, and a star-rating row. Everything is plain DOM and CSS, so the bundled renderer draws it with no external images, fonts, or network access.
 
-Copy both files to `output/store-screenshots/source/kit/` and load them in every composition:
+Copy both files to `storify/source/kit/` and load them in every composition:
 
 ```html
 <link rel="stylesheet" href="kit/storify-kit.css">
@@ -24,7 +24,7 @@ Set only the **width**; the height follows from the screen image's aspect ratio.
 | Attribute | Values | Default |
 |---|---|---|
 | `data-screen` | path to a rendered screen in `../screens/...` | required |
-| `data-device` | `iphone`, `android`, `tablet` | `iphone` |
+| `data-device` | `iphone`, `android`, `tablet`, `fold` (an opened foldable: iPhone Duo inner display, Android foldable inner display) | `iphone` |
 | `data-style` | `3d` (extruded metal band, buttons, back), `flat` (frame with no thickness), `none` (screen as a rounded card) | `3d` |
 | `data-finish` | `natural`, `black`, `silver`, `gold`, `blue`, `white` | `natural` |
 | `data-cutout` | `island`, `punch`, `none` | by device |
@@ -57,7 +57,7 @@ Rules:
 - Do not put `filter`, `opacity` below 1, `overflow`, or `mix-blend-mode` on `.sk-device` or its ancestors' 3D context; browsers flatten 3D when those are present and the band disappears.
 - Later elements paint over earlier ones. Order overlapping devices back to front in the HTML.
 - Pick the finish from the brand: `black` or `natural` on vivid backgrounds, `silver` or `white` on dark ones. Do not use a finish as a claim about which phone the app supports.
-- Match the body to the set: `iphone` for App Store iPhone, `android` for Google Play phone, `tablet` for iPad and Android tablets.
+- Match the body to the set: `iphone` for App Store iPhone and the iPhone Duo outer display, `android` for Google Play phone and foldable outer display, `tablet` for iPad, Android tablets, and Chromebooks, `fold` for the iPhone Duo inner display and Android foldable inner displays. The `fold` body is a generic opened foldable; it does not draw a hinge or crease and is not a likeness of a specific product.
 - A device tilted 45° occupies a square of about (width + height) × 0.71 on each side, roughly 2.3 × its width for a phone. A single hero works at 50–60% of the canvas width; let corners bleed off the canvas rather than shrinking it.
 
 ### Showcase recipes

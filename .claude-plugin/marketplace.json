@@ -8,7 +8,7 @@
     {
       "name": "storify",
       "source": "./",
-      "description": "Create artistic, evidence-based, store-ready screenshots directly from an app's source code, with no simulator, emulator, or build."
+      "description": "Create the complete App Store and Google Play listing from an app's source code: store-ready screenshots for every device family, the feature graphic, and ASO keywords, descriptions, and tags, with no simulator, emulator, or build."
     }
   ]
 }

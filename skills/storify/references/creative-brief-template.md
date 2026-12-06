@@ -8,12 +8,15 @@
 
 ## Deliverable scope
 - Stores:
-- Device types:
+- Device types (and which were offered but declined: tablets, iPhone Duo, iPad, foldables):
 - Orientation:
 - Locale(s):
 - Screenshot count per set:
 - Target dimensions:
 - Date official requirements checked:
+- Listing scope (full package / text without web research / graphics only):
+- Launch countries:
+- Google Play feature graphic: yes / no
 
 ## Creative choices (from the interview)
 - Device style (3D / flat / frameless):
@@ -40,7 +43,8 @@
 |---|---|---|---|
 
 ## Search terms and voice
-- Terms people use to find this kind of app (with source: store description, keyword metadata, UI strings):
+- Primary keywords from `listing/aso-research.md`, in priority order (or, when the listing phase was skipped, terms from the store description, keyword metadata, and UI strings, with source):
+- Competitors studied and how the campaign will look different from them:
 - Voice of the app's own copy:
 
 ## Type and color roles

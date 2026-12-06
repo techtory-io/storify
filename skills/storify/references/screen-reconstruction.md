@@ -14,15 +14,22 @@ Write each replica at the device's logical size so that 1 pt / dp / logical pixe
 | iPhone, medium display (alt) | 393 × 852 | 3 | 1179 × 2556 |
 | iPhone, large display | 440 × 956 | 3 | 1320 × 2868 |
 | iPhone, large display (alt) | 430 × 932 | 3 | 1290 × 2796 |
+| iPhone Duo, outer display | 466 × 678 | 3 | 1398 × 2034 |
+| iPhone Duo, inner display | 669 × 951 | 3 | 2007 × 2853 |
 | iPad 13-inch | 1032 × 1376 | 2 | 2064 × 2752 |
 | iPad 13-inch (alt) | 1024 × 1366 | 2 | 2048 × 2732 |
+| iPad 11-inch | 834 × 1210 | 2 | 1668 × 2420 |
 | Android phone (typical 20:9) | 360 × 800 | 3 | 1080 × 2400 |
 | Android phone (exact 9:16, full-bleed frames) | 360 × 640 | 3 | 1080 × 1920 |
-| Android tablet | 720 × 1280 | 2 | 1440 × 2560 |
+| Android 7-inch tablet | 600 × 960 | 2 | 1200 × 1920 |
+| Android 10-inch tablet | 800 × 1280 | 2 | 1600 × 2560 |
+| Chromebook (landscape) | 1366 × 768 | 2 | 2732 × 1536 |
 | Foldable, inner square | 800 × 800 | 2 | 1600 × 1600 |
 | Foldable, inner wide | 960 × 720 | 2 | 1920 × 1440 |
 | Foldable, outer | 400 × 640 | 3 | 1200 × 1920 |
 | Wear OS | 256 × 256 | 2 | 512 × 512 |
+
+The iPhone Duo viewports are Apple's screenshot pixel sizes divided by an assumed 3× scale; confirm the point sizes and safe areas against Apple's current device documentation before relying on them, and record what you used. Do not assume which size class the inner display reports: read the code's size-class, breakpoint, and width-based branches and apply the ones that are true at that width, and say in the evidence map which branch you took. Android tablets are 600 dp wide (medium window size class) and 800 dp wide (expanded); use the layout the code selects at each.
 
 Swap width and height for landscape. A screen image does not have to match the store canvas: it is placed inside a composition that is rendered at exact store pixels. Only frames where the UI fills the whole canvas need a replica with the canvas's aspect ratio.
 
@@ -162,7 +169,7 @@ For each screen, record in `evidence-map.md`:
 ## 9. Work folder and cleanup
 
 ```text
-output/store-screenshots/.storify-work/
+storify/.storify-work/
 └── screens/
     ├── jobs.json          # render manifest
     ├── shared.css         # tokens and components shared by the replicas
@@ -171,5 +178,5 @@ output/store-screenshots/.storify-work/
 ```
 
 - Never write replica code into the app's source directories, and never add it to version control.
-- Rendered screen images go to `output/store-screenshots/screens/`, outside the work folder.
+- Rendered screen images go to `storify/screens/`, outside the work folder.
 - When all screens pass the checklist and the final exports are validated, delete `.storify-work/` completely. Images in `screens/` that used converted assets do not depend on the work folder.

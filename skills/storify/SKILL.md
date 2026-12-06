@@ -1,6 +1,6 @@
 ---
 name: storify
-description: Turns any app codebase into an artistic, informative, store-ready screenshot campaign for Apple App Store and Google Play by reading the UI code and rendering faithful replicas of the app's screens in a headless browser. No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots directly from a repository.
+description: Turns any app codebase into a complete, store-ready App Store and Google Play listing. It renders faithful replicas of the app's screens from the UI code in a headless browser and produces the screenshot campaign for every device family (iPhone, iPhone Duo, iPad, Android phone, tablets, foldables), the Google Play feature graphic, and the full ASO package (competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a required/optional submission checklist). No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots, a feature graphic, store listing text, keywords, or ASO directly from a repository.
 user-invocable: true
 ---
 
@@ -8,7 +8,9 @@ user-invocable: true
 
 ## Mission
 
-Turn an existing app into a coherent, high-quality store screenshot campaign using nothing but its source code. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
+Turn an existing app into a complete, high-converting store listing using its source code: the screenshot campaign for every device family the app supports, the Google Play feature graphic, and the listing text and metadata, written from competitor and keyword research. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
+
+Work as an App Store Optimization lead would: the listing has to be found (the right keywords in the indexed fields) and chosen (icon, name, first three screenshots, description). Every asset and every line of copy serves one of those two.
 
 This makes Storify independent of the app's toolchain. It does not build or run the app, and it does not need Xcode, Android Studio, a simulator, an emulator, a connected device, free disk space for SDKs, or a person to tap through screens. It works the same for Swift/SwiftUI, UIKit, Kotlin/Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, or anything else whose UI is described in code.
 
@@ -26,24 +28,26 @@ Script paths in this file (`scripts/...`) and reference paths (`references/...`)
 2. **Do not make unsupported claims.** Every headline and feature claim must be supported by the codebase, product copy, or user-provided evidence. Do not invent rankings, awards, ratings, health outcomes, financial results, user counts, guarantees, or performance claims. Featured badges, star ratings, review counts, download counts, and press quotes appear only when the user supplied the exact wording and figures in the creative interview (Phase 2), and only on stores whose rules allow them.
 3. **Do not depend on the app's toolchain.** Do not build, install, or launch the app, and do not start a simulator or emulator, unless the user explicitly asks for device captures. The only runtime needed is the bundled renderer (`scripts/render_html.py`), which needs Python 3 and any Chromium-based browser.
 4. **Replica code is temporary.** Write screen replicas only inside the Storify work folder, never into the app's source tree, and delete them once the screen images are rendered and reviewed.
-5. **Preserve brand DNA.** Use the app's actual palette, typography, logo, iconography, illustration style, and spacing. Improve presentation without replacing the identity with a generic gradient/template aesthetic.
-6. **Make each frame earn its place.** Each screenshot should communicate one primary idea. The set should tell a deliberate story, not repeat the same feature with different captions.
-7. **Design for the store surface.** Keep text readable at thumbnail size, keep important content away from crop-sensitive edges, and verify each platform's current specifications before export.
-8. **Be honest about the method.** State in the delivery report that the screens are rendered from source code, list every approximation and substitution, and tell the user to compare them with the real app before submitting. Never describe them as device captures.
-9. **Protect the project.** Do not modify app source files, commit changes, change the project's dependencies, access production accounts, or upload assets to stores without explicit permission.
+5. **Research honestly.** Competitor facts come from store pages fetched in this run or from the user, never from memory. Never invent search volumes, ranks, difficulty scores, or conversion numbers; describe demand by the evidence observed. Never use another company's brand, app name, or trademark in any listing field, visible or hidden.
+6. **Preserve brand DNA.** Use the app's actual palette, typography, logo, iconography, illustration style, and spacing. Improve presentation without replacing the identity with a generic gradient/template aesthetic.
+7. **Make each frame earn its place.** Each screenshot should communicate one primary idea. The set should tell a deliberate story, not repeat the same feature with different captions.
+8. **Design for the store surface.** Keep text readable at thumbnail size, keep important content away from crop-sensitive edges, and verify each platform's current specifications before export.
+9. **Be honest about the method.** State in the delivery report that the screens are rendered from source code, list every approximation and substitution, and tell the user to compare them with the real app before submitting. Never describe them as device captures.
+10. **Protect the project.** Do not modify app source files, commit changes, change the project's dependencies, access production accounts, or upload assets to stores without explicit permission.
 
 ## Default behavior
 
+- Produce the full store package by default: screenshots, Google Play feature graphic (when Google Play is in scope), ASO research, listing text, and the submission checklist. If the user asks for only one part ("just the screenshots", "just the description"), do that part and skip the rest.
 - If the user asks for both stores, create a shared creative direction with separate platform exports.
 - If the platform is not specified but the codebase clearly targets iOS and Android, prepare both Apple App Store and Google Play phone sets.
 - If orientation is not specified, prefer portrait for consumer mobile apps. For landscape-first games, use the app's real primary gameplay orientation.
 - Aim for 5–7 strong frames per phone set unless the product has fewer defensible stories or the user requests a different count.
 - Use the user's requested language. Otherwise use the primary language already present in the app's store copy or localization files; do not silently translate product UI.
 - Use the app's default appearance (light or dark) as the code defines it, unless the user asks for the other one and the code implements it.
-- When the target export device is unclear, select the minimum required device families for the app and use a named profile from `references/store-dimension-profiles.json`. Record the exact pixel dimensions, selected device family, orientation, source URL, and date checked in the delivery report. Do not treat a generic aspect-ratio check as proof of exact-size compliance.
+- Ask which device families to produce in the interview (Phase 2); never add tablet, iPad, iPhone Duo, or foldable sets silently, and never skip one the store requires for the app's targets. When nobody can answer, select the minimum required device families for the app. Use a named profile from `references/store-dimension-profiles.json`. Record the exact pixel dimensions, selected device family, orientation, source URL, and date checked in the delivery report. Do not treat a generic aspect-ratio check as proof of exact-size compliance.
 - If the user supplies genuine screenshots of the current app, use them: as the screen images for those screens when they are good enough, and as fidelity references for the replicas of the others.
 - Always run the creative interview (Phase 2) before designing anything. Outside that interview, ask a question only when a missing choice blocks safe or correct work; otherwise infer a sensible default, state it in the brief, and proceed.
-- Every store/device/locale set gets showcase frames with devices tilted 45° (Phase 5) in addition to the story frames, unless the user declines them in the interview.
+- Every store/device/locale set gets showcase frames with devices tilted 45° (Phase 6) in addition to the story frames, unless the user declines them in the interview.
 
 ## Workflow
 
@@ -55,7 +59,7 @@ Run this once before any other work:
 python scripts/render_html.py --check
 ```
 
-It prints the browser it will use and whether Pillow is installed. If no browser is found, tell the user the two options the error names (install any Chromium-based browser, or `npx playwright install chromium`) and continue with Phases 1–3 while they decide. If Pillow is missing, ask before installing it (`python -m pip install Pillow`).
+It prints the browser it will use and whether Pillow is installed. If no browser is found, tell the user the two options the error names (install any Chromium-based browser, or `npx playwright install chromium`) and continue with Phases 1–4 while they decide. If Pillow is missing, ask before installing it (`python -m pip install Pillow`).
 
 ### Phase 1 — Understand the repository
 
@@ -68,7 +72,7 @@ It prints the browser it will use and whether Pillow is installed. If no browser
 7. Look for existing genuine screenshots (store assets, README images, design exports, snapshot-test references). They are valuable fidelity references.
 8. Never dump secrets into logs or deliverables. Ignore `.env` values, credentials, private keys, tokens, signing files, user databases, and production personal data.
 
-Create `output/store-screenshots/creative-brief.md` using `references/creative-brief-template.md`, with:
+Create `storify/creative-brief.md` using `references/creative-brief-template.md`, with:
 - App name and one-sentence purpose.
 - Audience and primary use case, only when evidenced by the repository or user.
 - Platform, device, orientation, language, and assumed export dimensions.
@@ -81,7 +85,7 @@ Create `output/store-screenshots/creative-brief.md` using `references/creative-b
 
 The repository cannot tell you whether the app has been featured, what its rating is, or how bold the user wants the campaign to look. Ask before designing. Do this after Phase 1 so the questions can be specific to the app, and before writing any headline or composition.
 
-Ask with the `AskUserQuestion` tool when it is available (at most four questions per call, so use two calls); otherwise ask the same questions as one short numbered list and wait for the reply. Skip any question the user already answered in their request. Put the recommended option first.
+Ask with the `AskUserQuestion` tool when it is available (at most four questions per call, so use one call per round); otherwise ask the same questions as one short numbered list and wait for the reply. Skip any question the user already answered in their request. Put the recommended option first.
 
 **Round 1 — look**
 
@@ -95,7 +99,13 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 5. **Featured.** Has the app been featured or awarded? No / featured by Apple or Google (for example App of the Day, Editors' Choice) / press mention or award / more than one.
 6. **Ratings.** Should the rating be shown? No / star rating only / rating with number of ratings / rating with downloads or user count.
 7. **Other proof.** (Multi-select.) A real user review quote / a press quote / a headline number such as users or countries / none.
-8. **Scope**, only when the request did not settle it: stores, device families, locales.
+
+**Round 3 — devices and listing** (a third call; skip what the request or the code already settled)
+
+8. **Stores and locales**, only when the request did not settle them.
+9. **Android large screens.** (Ask whenever Google Play is in scope, even if the app is phone-first, because Google Play shows phone apps on tablets and ranks large-screen quality.) Phone only / phone + 7-inch and 10-inch tablets (recommended when the code has any tablet or adaptive layout) / tablets + Chromebook / tablets + foldables. Say what Phase 1 found: whether the code has layouts for those sizes. If it has none, tell the user that tablet screenshots would show the phone layout as the code renders it at that width, and let them decide.
+10. **Apple devices.** (Multi-select.) iPhone medium display, which is required, is always produced. Offer: iPhone large display / iPhone Duo outer and inner displays (required from April 2027 for apps built with the iOS 27.1 SDK or later, and shown with a badge on the product page when supplied earlier) / iPad 13-inch (required when the app runs on iPad; say whether it does) / iPad 11-inch. Recommend the ones the app's targets make required, plus iPhone Duo when the code has adaptive layouts.
+11. **Listing and ASO.** Full package (recommended: competitor study, keywords, all listing text, feature graphic, checklist) / listing text without web research / screenshots and graphics only. Then ask for what cannot be found in code: the launch countries, three to five competitors the user already knows (optional), any existing listing URL, an ASO-tool keyword export if they have one, and the support, marketing, and privacy-policy URLs.
 
 **Follow up for facts.** For every "yes" in round 2, ask for the exact text and figures and where they come from: the precise accolade wording and year, the rating to one decimal and which store and country it is from, the count as it should be printed, the quote verbatim with its attribution. Offer to read them from the public store listing if the user gives the URL. Never estimate, round up, or fill in a figure yourself. If the user cannot supply a fact, leave that element out and say so.
 
@@ -104,11 +114,32 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 - **Google Play:** the Metadata policy and preview-asset guidance do not allow screenshots that show or suggest store performance, rankings, awards, accolades, user testimonials, ratings, download counts, or price and promotion wording. Leave every social-proof element out of the Google Play sets by default, tell the user why, and replace it with a benefit headline. Add them to Google Play only if the user insists after hearing this, and record the policy risk in the delivery report.
 - Google also discourages device imagery in Play screenshots. If the user chose a device style, use it on both stores and note this in the report; if they left it to you, use the 3D device for Apple story frames and the frameless card for Google Play story frames. Showcase frames use a device body on both stores (the user's chosen style, or 3D when they left it to you).
 
-**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, and no social proof. Record that these were defaults.
+**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, and the full listing package. Record that these were defaults.
 
 Write the answers into the "Creative choices" section of `creative-brief.md`, with the source of every social-proof fact.
 
-### Phase 3 — Build the screenshot story
+### Phase 3 — ASO research and store listing
+
+Read `references/aso-playbook.md` and `references/store-listing-template.md`. Do this before the screenshot story, because the keywords chosen here drive the screenshot headlines.
+
+1. **Study the competitors.** Search both stores for the app's seed phrases in each launch country, pick 5–8 real competitors (plus any the user named), and record their titles, subtitles or short descriptions, ratings, screenshot messages, repeated terms, and review complaints. Use the public endpoints in the playbook with whatever web tool is available (web fetch, web search, or `curl`). Send only generic search phrases, never the user's unreleased name or details. If the web is unavailable, say so, ask the user for competitor names or URLs, and mark the study as not performed rather than writing from memory.
+2. **Research keywords.** Build the candidate list, score each term on relevance, demand signal, competition, and evidence in the app, and choose where each one goes. Demand is described by observed evidence (search suggestions, competitor usage, the user's tool export), not by invented numbers.
+3. **Filter every term** through the legal and policy list in the playbook: no competitor or third-party brand names, no trademarks the developer does not own, no licensed names, no banned promotional wording. Screen doubtful terms against the trademark databases for the launch markets, record what was checked, and flag what remains uncertain for the user. State that this is a screening step, not legal advice.
+4. **Write the listing** for each store and locale: App Store name, subtitle, keyword field, promotional text, description, What's New, categories; Google Play title, short description, full description, category, up to five tag proposals, release notes, alt text. Follow the field rules in the playbook. Every claim must be in the feature evidence table from Phase 1.
+5. **Add the optional items that raise conversion** when they apply: in-app event text, custom product page or custom store listing ideas, a video shot list, and a post-launch test plan.
+6. **Review what the code says about the rest of the listing:** the icon at small size against the competitors' icons, permissions and SDKs that will appear in the privacy label or Data safety form, whether a review prompt exists, bundle size. Report findings; do not change the app.
+7. **Write the files** in `storify/listing/` as the template describes, then check them:
+
+   ```bash
+   python scripts/validate_listing.py storify/listing/listing.json
+   ```
+
+   Fix every failure and every warning that is not a deliberate choice, and re-run.
+8. **Build `submission-checklist.md`:** every required and optional item for each store, marked ready, needed from you, not applicable, or recommended.
+
+Show the user the proposed name/title, subtitle/short description, and keyword set before moving on when the session is interactive; these are the hardest things to change after launch.
+
+### Phase 4 — Build the screenshot story
 
 Create a sequence that has a clear beginning, middle, and end. A useful default narrative is:
 
@@ -122,11 +153,11 @@ Create a sequence that has a clear beginning, middle, and end. A useful default 
 
 For games, prioritize real gameplay, mechanics, progression, world, characters, and modes over generic feature copy. For utility or productivity apps, show the task and its payoff. For health, finance, or other sensitive categories, use careful factual wording and do not imply diagnosis, guaranteed outcomes, or individualized advice unless the product and applicable rules clearly support it.
 
-Then plan the showcase frames chosen in the interview (see Phase 5 for what they are): decide which screens each one shows and where it sits in the sequence. The opening hero normally becomes frame 1, because it is the thumbnail most people see. Story frames plus showcase frames must fit the store limit: 10 per device size on the App Store, 8 on Google Play.
+Then plan the showcase frames chosen in the interview (see Phase 6 for what they are): decide which screens each one shows and where it sits in the sequence. The opening hero normally becomes frame 1, because it is the thumbnail most people see. Story frames plus showcase frames must fit the store limit: 10 per device size on the App Store, 8 on Google Play.
 
 Read `references/hierarchy-and-copy.md` before writing any copy. Then, for each frame:
 
-1. Collect the search terms people use for this kind of app from the app's own store description, keyword metadata, onboarding copy, and feature names. List them in the brief and assign the most important one to frame 1 and one distinct term to each later frame.
+1. Take the search terms from the Phase 3 keyword table (when the listing phase was skipped, collect them from the app's own store description, keyword metadata, onboarding copy, and feature names). List them in the brief and assign the most important one to frame 1 and one distinct term to each later frame. The first three frames appear in search results, so they carry the three most valuable terms and the three strongest benefits.
 2. Write the headline: two to five words, leading with a verb or outcome, benefit before feature, specific, containing that frame's term naturally. Write two or three options and pick the one that is clearest at a glance.
 3. Add a supporting line only if it adds a fact. Decide the one word or number that gets the accent color.
 4. Remove calls to action, price or promotion words, and empty superlatives; they are not allowed on Google Play and weaken the frame everywhere.
@@ -134,35 +165,35 @@ Read `references/hierarchy-and-copy.md` before writing any copy. Then, for each 
 
 Never put a paragraph over the UI.
 
-### Phase 4 — Rebuild the screens from code and render them
+### Phase 5 — Rebuild the screens from code and render them
 
 Read `references/screen-reconstruction.md` before starting this phase. It has the viewport table, the framework-to-CSS translation rules, and the fidelity checklist.
 
-1. **Create the work folder** `output/store-screenshots/.storify-work/`. All temporary replica code lives here and nowhere else.
+1. **Create the work folder** `storify/.storify-work/`. All temporary replica code lives here and nowhere else.
 2. **For each screen in the sequence, read all of its code**, not just the top-level file: the screen component, every child component it renders, the theme/tokens it references, its strings in the target locale, and the data source it reads. Resolve every value to a literal (a color hex, a point size, a font weight, a string) before writing any HTML.
 3. **Choose the state to show** from states the code actually produces: a populated list, a completed onboarding step, a selected tab. Fill it with the repository's own demo content where it exists. Where it does not, write neutral, realistic, non-personal demo content that fits the data model exactly (same fields, formats, units, and limits) and list it in the evidence map as synthetic.
 4. **Write one self-contained replica per screen** as `.storify-work/screens/<nn>-<name>.html`, using plain HTML/CSS and, only where needed, a little JS (for example to draw a chart from the demo data). Reference the app's real image, icon, and font files by relative path to the repository; do not copy or re-draw them. Size the page to the device's logical viewport from the reference table so that points/dp map 1:1 to CSS pixels.
 5. **Render every replica at device resolution** with one manifest:
 
    ```bash
-   python scripts/render_html.py --manifest output/store-screenshots/.storify-work/screens/jobs.json
+   python scripts/render_html.py --manifest storify/.storify-work/screens/jobs.json
    ```
 
    Each job gives the logical viewport and the device scale factor, for example `{"html": "01-home.html", "output": "../../screens/iphone/en/01-home.png", "width": 402, "height": 874, "scale": 3}`. Fix every warning the renderer prints (missing asset, failed font, script error, unintended overflow) and re-render.
 6. **Review each rendered screen against the code.** Open the PNG and go through the fidelity checklist element by element with the source open. Compare with any genuine screenshot you found. Iterate until nothing in the image contradicts the code.
 7. **Render every required variant** as its own replica pass: each locale (using that locale's real strings, including right-to-left layout where the app supports it), each device family (using the layout the code defines for that size class, not a stretched phone layout), and each orientation.
-8. **Note the components worth floating.** While the replicas still exist, record for each screen the position and size of three or four distinctive components (as percent of the viewport) and their corner radii in `evidence-map.md`. Phase 5 crops these from the rendered screens for the floating background elements.
+8. **Note the components worth floating.** While the replicas still exist, record for each screen the position and size of three or four distinctive components (as percent of the viewport) and their corner radii in `evidence-map.md`. Phase 6 crops these from the rendered screens for the floating background elements.
 9. **Log every approximation** in `evidence-map.md`: substituted fonts or icons, native controls drawn by hand, synthetic data, states assumed, and anything the code computes at runtime that could not be determined statically.
 
-The rendered images in `output/store-screenshots/screens/` are the screen evidence for Phase 5. The replica HTML is deleted in Phase 8.
+The rendered images in `storify/screens/` are the screen evidence for Phase 6. The replica HTML is deleted in Phase 9.
 
-### Phase 5 — Art direct and compose
+### Phase 6 — Art direct and compose
 
 Read `references/design-playbook.md` and `references/showcase-kit.md`. Use the rendered screen as the central proof of the feature. Create a distinct visual system around it using the brand's visual language and the choices from the creative interview.
 
 Set the hierarchy before decorating. Every frame has one headline that is by far the largest and highest-contrast text, the device as the largest object, at most one supporting line at about 40% of the headline size, and at most one small proof element. Use the kit's type scale (`sk-h1`, `sk-sub`, `sk-kicker`, `sk-note`, `sk-accent`), the font, color-role, margin, and contrast rules in `references/hierarchy-and-copy.md`, and define the campaign's font family, text color, and one accent color once in the shared CSS.
 
-Copy `assets/storify-kit.css` and `assets/storify-kit.js` into `output/store-screenshots/source/kit/` and load them in every composition. The kit draws the realistic 3D device (any angle, iPhone, Android, or tablet body, several metal finishes), the flat and frameless styles, the blurred app elements that float in the background, the featured laurel, and the star-rating row. Do not hand-draw a device or paste in a device mockup image.
+Copy `assets/storify-kit.css` and `assets/storify-kit.js` into `storify/source/kit/` and load them in every composition. The kit draws the realistic 3D device (any angle, iPhone, Android, or tablet body, several metal finishes), the flat and frameless styles, the blurred app elements that float in the background, the featured laurel, and the star-rating row. Do not hand-draw a device or paste in a device mockup image.
 
 Preferred composition techniques:
 - Oversized, high-contrast headline with clear hierarchy.
@@ -174,7 +205,7 @@ Preferred composition techniques:
 
 Use the app's supplied fonts and assets when licensing and file availability permit. If the original font is unavailable, choose a close system-safe alternative and document the substitution. Decorative artwork may be created programmatically or with an available image-generation tool, but it must never alter the rendered screen, the logo, product data, or actual feature behavior.
 
-Use the device style the user chose in the interview. Match the device body to the store: `data-device="iphone"` in App Store iPhone sets, `"android"` in Google Play phone sets, `"tablet"` in iPad and tablet sets; never show an iPhone in a Google Play set or the reverse. Keep the screen large enough to read in story frames. Do not use store badges or competitor logos. Do not use a device frame, headline, or showcase frame for Wear OS screenshots.
+Use the device style the user chose in the interview. Match the device body to the store: `data-device="iphone"` in App Store iPhone sets and the iPhone Duo outer-display set, `"android"` in Google Play phone and foldable outer-display sets, `"tablet"` in iPad, Android tablet, and Chromebook sets, `"fold"` in iPhone Duo inner-display and Android foldable inner-display sets; never show an iPhone in a Google Play set or the reverse. Keep the screen large enough to read in story frames. Do not use store badges or competitor logos. Do not use a device frame, headline, or showcase frame for Wear OS screenshots.
 
 #### Showcase frames
 
@@ -189,19 +220,32 @@ Showcase frames are the eye-catching frames of the set. They are additional to t
 - Give the devices room: let them overlap the headline zone slightly or run off an edge instead of shrinking them to fit.
 - Name them in sequence with the rest of the set (`01-hero.png`, … `07-showcase.png`) so the store order is the file order.
 
-Build each composition as an HTML/CSS/SVG file in `output/store-screenshots/source/` that places the rendered screen image (`../screens/...png`) with an `<img>` tag. Compositions are sized in exact store pixels and rendered at scale 1. Set `overflow: hidden` on `body` when elements bleed off the canvas on purpose. Preserve a shared design system for the whole set (one shared CSS file), but allow individual frames to have different compositions when the story calls for it.
+#### Google Play feature graphic
 
-### Phase 6 — Build an explicit device/export matrix and export
+Google Play requires one 1024 × 500 feature graphic per listing. It is the banner at the top of the listing on many surfaces and the cover of the promo video. Make one per locale whenever Google Play is in scope:
+
+- Build it as `source/feature-graphic-<locale>.html` at exactly 1024 × 500 and render it at scale 2 only for review; export at scale 1 to `google-play/feature-graphic/<locale>/feature-graphic.png`.
+- Content: the brand's color field, the app name or logo, one short benefit line (the main keyword phrase, at most five words), and one supporting visual from the campaign (a cropped piece of real UI or the floating app elements). It must read at a width of 320 px.
+- Keep the name, line, and focal visual inside the central 60% of the width and the central 70% of the height. Google overlays UI and crops the edges on some surfaces and gives no pixel values, so only background may touch the outer area.
+- Follow Google's guidance: vivid color, not pure white, black, or dark gray; no device imagery; do not repeat the app icon as the main element; no fine detail; no store badges, third-party marks, rankings, awards, ratings, testimonials, price or promotion words, or calls to action; localize the text.
+- Write its alt text (140 characters or fewer) in `alt-text.md` and `listing.json`.
+- Android TV apps also need a 1280 × 720 banner (`google-play-tv-banner`); make it the same way when the app targets TV.
+
+Apple has no feature graphic. Do not make one for the App Store.
+
+Build each composition as an HTML/CSS/SVG file in `storify/source/` that places the rendered screen image (`../screens/...png`) with an `<img>` tag. Compositions are sized in exact store pixels and rendered at scale 1. Set `overflow: hidden` on `body` when elements bleed off the canvas on purpose. Preserve a shared design system for the whole set (one shared CSS file), but allow individual frames to have different compositions when the story calls for it.
+
+### Phase 7 — Build an explicit device/export matrix and export
 
 Check the official current requirements immediately before exporting. Use `references/store-requirements.md` and `references/store-dimension-profiles.json` as working baselines, not as substitutes for live verification. Current official sources:
 - Apple: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 - Google Play: https://support.google.com/googleplay/android-developer/answer/9866151
 
-1. Derive the target device families from the actual app targets, platform manifests, capabilities, deployment settings, and user request. Do not generate iPad, tablet, foldable, watch, TV, car, or XR assets unless the app supports that target or the user requests it.
-2. Create `output/store-screenshots/device-matrix.md` before rendering. For each store/device family, record whether screenshots are required, minimum/maximum count, orientation, exact export dimensions or allowed size range/aspect ratio, format, file-size limit, whether overlays/device frames are allowed, the logical viewport and scale used for the screen replicas, official source URL, and date checked.
-3. For Apple, select an exact pixel dimension from the current official accepted list for each submitted display family. The current required iPhone family is iPhone with Dynamic Island (medium display); iPad 13-inch screenshots are required when the app supports iPadOS. If using the iOS 27.1 SDK or later from April 2027 onward, re-check the iPhone Duo requirement and add its outer/inner display profiles when applicable. Other Apple targets (Mac, Apple TV, Vision Pro, Apple Watch) require their own current matrix and profiles when the app supports them.
-4. For Google Play phone screenshots, Google specifies a range and aspect-ratio rules, not a unique exact pixel resolution for every handset model. Choose a precise export canvas (default portrait 1080x1920 or landscape 1920x1080), record that it is a chosen compliant canvas, and satisfy the live official minimum/maximum dimensions, ratio, count, and 8 MB file limit. Do not describe the chosen canvas as a Google-mandated device resolution.
-5. For Google Play tablets/Chromebooks, use the large-screen requirements: at least four screenshots, currently 1080–7680 px dimensions and 9:16 portrait or 16:9 landscape. The default chosen canvases in the profile file are 1440x2560 or 2560x1440; these are production choices within Google’s limits, not model-specific mandated resolutions.
+1. Take the device families from the interview answers, checked against the actual app targets, platform manifests, capabilities, and deployment settings. Do not generate watch, TV, car, or XR assets unless the app supports that target. Tablet, iPad, iPhone Duo, and foldable sets are produced when the user chose them or the store requires them for the app's targets.
+2. Create `storify/device-matrix.md` before rendering. For each store/device family, record whether screenshots are required, minimum/maximum count, orientation, exact export dimensions or allowed size range/aspect ratio, format, file-size limit, whether overlays/device frames are allowed, the logical viewport and scale used for the screen replicas, official source URL, and date checked.
+3. For Apple, select an exact pixel dimension from the current official accepted list for each submitted display family. The current required iPhone family is iPhone with Dynamic Island (medium display); iPad 13-inch screenshots are required when the app supports iPadOS. The iPhone large-display set is optional (App Store Connect scales the medium set). iPhone Duo has two sets, outer display (1398 × 2034) and inner display (2007 × 2853), required from April 2027 for apps built with the iOS 27.1 SDK or later; produce both when the user chose them, using the layouts the code defines for those widths, and re-check the live page for the dates. The inner display is close to a small tablet: replicate the adaptive layout the code produces at that width (split view, wider grids), and if the code has none, say that the inner-display set shows the phone layout at that width. Other Apple targets (Mac, Apple TV, Vision Pro, Apple Watch) require their own current matrix and profiles when the app supports them.
+4. For Google Play phone screenshots, Google specifies a range and aspect-ratio rules, not a unique exact pixel resolution for every handset model. Choose a precise export canvas (default portrait 1080x1920 or landscape 1920x1080), record that it is a chosen compliant canvas, and satisfy the live official minimum/maximum dimensions, ratio (longer side at most 2.3 times the shorter), count, and 8 MB file limit. Export at least four, so the listing is eligible for Google's recommendation surfaces. Do not describe the chosen canvas as a Google-mandated device resolution.
+5. For Google Play tablets/Chromebooks, use the large-screen requirements: at least four screenshots, currently 1080–7680 px dimensions and 9:16 portrait or 16:9 landscape. Play Console has separate upload slots for 7-inch tablets, 10-inch tablets, and Chromebooks with one shared rule set; export a folder per chosen slot (`google-play-tablet-7-*`, `google-play-tablet-10-*`, `google-play-chromebook-landscape`), each from replicas at that slot's own viewport so the layouts differ where the code's breakpoints differ. The canvases in the profile file are production choices within Google’s limits, not model-specific mandated resolutions. Keep extra text minimal on large-screen screenshots, as Google asks.
 6. For Google Play foldables, replicate the layouts the code defines for the unfolded and folded window sizes. For apps, include square 1:1 inner, 4:3 landscape unfolded-wide, and 10:16 portrait folded-outer screenshots (3–8 images total, 960–3840 px per side, max 8 MB). If the code has no adaptive layout for those sizes, say so and do not resize/crop a phone UI and claim it represents the foldable UI.
 7. For Wear OS, use only the app interface, no device frame, marketing headline, extra graphics, or decorative background; use a square opaque image at least 384x384 px. For Android TV, Automotive, and Android XR, read and apply their specific live rules before creating those target groups.
 8. For each profile, set the composition canvas to the exact dimensions recorded in the matrix and render with `scripts/render_html.py` (one manifest for the whole export). Never stretch the app UI; scale the screen image proportionally and crop only when the important content remains visible.
@@ -209,14 +253,21 @@ Check the official current requirements immediately before exporting. Use `refer
 10. Do not reuse one phone image as the tablet or foldable experience unless the app's code and official device requirements genuinely support that same presentation.
 11. The renderer flattens every export to an opaque image with no alpha channel. Localize overlay copy as separate export sets when requested and keep the in-app UI language consistent with the selected locale. Create alt text for each screenshot; Google Play guidance is currently 140 characters or less.
 
-### Phase 7 — Validate and review
+### Phase 8 — Validate and review
 
 Use the explicit profile validator; do not rely on visual inspection alone:
 
 ```bash
 python scripts/validate_store_screenshots.py --list-profiles
-python scripts/validate_store_screenshots.py output/store-screenshots/app-store/iphone/<locale> --profile apple-iphone-required-portrait
-python scripts/validate_store_screenshots.py output/store-screenshots/google-play/phone/<locale> --profile google-play-phone-portrait
+python scripts/validate_store_screenshots.py storify/app-store/iphone/<locale> --profile apple-iphone-required-portrait
+python scripts/validate_store_screenshots.py storify/google-play/phone/<locale> --profile google-play-phone-portrait
+```
+
+Also validate the feature graphic and the listing text:
+
+```bash
+python scripts/validate_store_screenshots.py storify/google-play/feature-graphic/<locale> --profile google-play-feature-graphic
+python scripts/validate_listing.py storify/listing/listing.json
 ```
 
 Use the corresponding profile for every device family and orientation. Profiles containing a list of Apple dimensions accept only one of the official exact sizes; Google profiles enforce the selected exact export canvas plus the live platform constraints encoded in the profile. If the live official requirements change, update the profile JSON first and then validate against the new profile. A legacy `--expected-size` check is not enough to establish store/device compliance.
@@ -230,21 +281,30 @@ After the profile check:
 - Confirm every store/device/locale folder has its showcase frames, that each shows at least one device tilted 45°, and that the device body matches the store.
 - Confirm the floating app elements are real crops of the rendered screens, sit behind the devices and text, and show no personal-looking data.
 - Confirm every social-proof element matches the facts recorded in the brief character for character, and that none appears in a Google Play set unless the user accepted the policy risk.
+- Check the feature graphic at 320 px wide: the name and line are readable, nothing important is near an edge, and it contains none of the content Google's guidance excludes.
+- Re-read every listing field against the evidence table and the legal and policy filter: no unsupported claim, no third-party brand or trademark, no banned wording, no keyword in the Apple keyword field that repeats the name or subtitle.
+- Confirm every row of `submission-checklist.md` has a status, and that everything marked ready exists at the path given.
 - Verify counts at the device-family level, including combined foldable image count and per-locale consistency.
 - Report each profile's pass/fail result. If any target fails, fix and re-export before calling the set complete.
 
 Do not state that assets are “store-approved”. The Skill can check published technical requirements and visible policy risks, but only the store can decide acceptance.
 
-### Phase 8 — Clean up and deliver
+### Phase 9 — Clean up and deliver
 
-1. Delete the temporary replica code: remove `output/store-screenshots/.storify-work/` entirely and confirm it is gone. Keep it only if the user asked to keep the replicas.
-2. Confirm that nothing outside `output/store-screenshots/` was created or changed (`git status` when the project is a git repository).
+1. Delete the temporary replica code: remove `storify/.storify-work/` entirely and confirm it is gone. Keep it only if the user asked to keep the replicas.
+2. Confirm that nothing outside `storify/` was created or changed (`git status` when the project is a git repository).
 
 Use this output structure unless the user has an existing preferred destination:
 
 ```text
-output/store-screenshots/
+storify/
 ├── creative-brief.md
+├── listing/
+│   ├── aso-research.md          # competitors, keyword table, dropped terms, test plan
+│   ├── listing.json             # every text field, checked by validate_listing.py
+│   ├── app-store-<locale>.md    # copy-paste sheet for App Store Connect
+│   ├── google-play-<locale>.md  # copy-paste sheet for Play Console
+│   └── submission-checklist.md  # every required and optional item, with status
 ├── device-matrix.md
 ├── evidence-map.md          # per screen: source files, data source, approximations
 ├── alt-text.md
@@ -256,9 +316,16 @@ output/store-screenshots/
 ├── preview/
 │   └── contact-sheet.jpg
 ├── app-store/
-│   └── iphone/<locale>/01-hero.png, 02-...png, …
+│   ├── iphone/<locale>/01-hero.png, 02-...png, …
+│   ├── iphone-duo-outer/<locale>/…      # when chosen
+│   ├── iphone-duo-inner/<locale>/…
+│   └── ipad-13/<locale>/…
 └── google-play/
-    └── phone/<locale>/01-hero.png, 02-...png, …
+    ├── feature-graphic/<locale>/feature-graphic.png
+    ├── phone/<locale>/01-hero.png, 02-...png, …
+    ├── tablet-7/<locale>/…              # when chosen
+    ├── tablet-10/<locale>/…
+    └── foldable/<locale>/…
 ```
 
 Adapt folder names for iPad, tablet, foldable, landscape, or additional locales when requested. The compositions in `source/` reference only the rendered images in `screens/`, so they stay editable after the replica code is deleted.
@@ -266,7 +333,10 @@ Adapt folder names for iPad, tablet, foldable, landscape, or additional locales 
 The final response should state:
 - What was created and for which platforms/devices/locales.
 - The output directory and a short inventory of deliverables.
-- A device matrix listing each target store/device/orientation and exact exported dimensions.
+- A device matrix listing each target store/device/orientation and exact exported dimensions, and which device families were left out and why.
+- The proposed name/title, subtitle/short description, and keyword set for each store, with character counts, and where the full listing files are.
+- How the competitor and keyword research was done (which storefronts, which sources, the date), that demand levels are inferred rather than measured unless the user supplied tool data, and which terms were dropped or flagged in the trademark screening.
+- The submission checklist summary: what is ready, and exactly what is still needed from the user.
 - Each profile validator result, plus the official URLs and date checked.
 - The creative choices from the interview, which were defaults, and which frames are showcase frames.
 - Every social-proof element used, its source as given by the user, and where it was left out because of store policy.
@@ -284,10 +354,13 @@ Do not claim technical compliance unless validation actually ran and its results
 - **Asset cannot be loaded in a browser** (Android vector drawable XML, PDF or HEIC asset, Lottie/Rive animation, asset-catalog symbol): convert it faithfully inside the work folder as described in `references/screen-reconstruction.md`, or omit the element's screen from the set. Do not substitute unrelated artwork.
 - **Platform font or icon set unavailable** (SF Pro or SF Symbols on a non-Apple machine, a font fetched at runtime): use the documented nearest substitute and record it as an approximation.
 - **Missing brand assets:** derive conservative colors from the actual app styles. Do not invent a new logo or pretend a guessed font is the brand font.
+- **No web access for the competitor study:** ask for competitor names, listing URLs, or an ASO-tool export. Without them, write the listing from the app's own vocabulary, mark the study as not performed, and never describe competitors or search demand from memory.
+- **The user wants a competitor's or other brand's name as a keyword:** explain that both stores prohibit it and that it risks rejection or removal, and leave it out. Offer the generic term for what that product does instead.
+- **The code has no layout for a chosen tablet, iPhone Duo, or foldable size:** render what the code produces at that viewport, tell the user it is the phone layout at a larger width, and let them decide whether to ship that set.
 - **User wants a rating, award, or quote but cannot give the exact fact:** leave it out. Do not look for a plausible number.
 - **Unclear feature or claim:** omit it or label it as requiring product confirmation.
 - **Store rules changed:** follow the current official documentation, note the date checked in the validation report, and update the export target accordingly.
-- **User wants real device captures instead:** that is a supported exception, not the default. Use the project's own run workflow only on their explicit request, save the captures under `screens/`, and continue from Phase 5.
+- **User wants real device captures instead:** that is a supported exception, not the default. Use the project's own run workflow only on their explicit request, save the captures under `screens/`, and continue from Phase 6.
 
 ## Example user requests
 
@@ -299,4 +372,8 @@ Do not claim technical compliance unless validation actually ran and its results
 - “Refresh the Play Store screenshots using the new onboarding and dashboard.”
 - “Make localized iPhone screenshots in English and Swedish.”
 - “Storify this app. We were App of the Day in March and we're at 4.8 stars, show that.”
+- “Storify this app with the full listing: keywords, description, tags, feature graphic, phone and tablet screenshots.”
+- “Do the ASO for this app. Study the competitors and write the App Store name, subtitle, and keywords.”
+- “Add iPhone Duo and iPad screenshots to the set.”
+- “Make the Google Play feature graphic for this app.”
 - “Audit these store screenshots and fix the dimensions, typography, and sequence.”

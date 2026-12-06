@@ -45,6 +45,15 @@
       radius: 0.062, rim: 0.006, bezel: 0.03, depth: 0.03, cutout: 'none',
       buttons: [{ side: 'top', from: 0.84, to: 0.92 }],
     },
+    // Opened foldable (iPhone Duo inner display, Android foldable inner display):
+    // a thin, wide slab with tight corners and a slim bezel.
+    fold: {
+      radius: 0.07, rim: 0.006, bezel: 0.016, depth: 0.028, cutout: 'none',
+      buttons: [
+        { side: 'right', from: 0.2, to: 0.28 },
+        { side: 'right', from: 0.31, to: 0.36 },
+      ],
+    },
   };
 
   // Metal finishes as [hue, saturation %, lightness %].
