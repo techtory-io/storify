@@ -50,6 +50,12 @@
 
 .sk-cutout { position: absolute; background: #000; }
 
+/* A camera lens seen through the glass: black, with a faint ring of depth. */
+.sk-lens { background: radial-gradient(circle at 42% 38%, #1c2130 0%, #0a0b10 34%, #000 62%); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
+
+.sk-hinge,
+.sk-crease { position: absolute; pointer-events: none; }
+
 .sk-glare {
   position: absolute;
   inset: 0;

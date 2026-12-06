@@ -205,7 +205,7 @@ Preferred composition techniques:
 
 Use the app's supplied fonts and assets when licensing and file availability permit. If the original font is unavailable, choose a close system-safe alternative and document the substitution. Decorative artwork may be created programmatically or with an available image-generation tool, but it must never alter the rendered screen, the logo, product data, or actual feature behavior.
 
-Use the device style the user chose in the interview. Match the device body to the store: `data-device="iphone"` in App Store iPhone sets and the iPhone Duo outer-display set, `"android"` in Google Play phone and foldable outer-display sets, `"tablet"` in iPad, Android tablet, and Chromebook sets, `"fold"` in iPhone Duo inner-display and Android foldable inner-display sets; never show an iPhone in a Google Play set or the reverse. Keep the screen large enough to read in story frames. Do not use store badges or competitor logos. Do not use a device frame, headline, or showcase frame for Wear OS screenshots.
+Use the device style the user chose in the interview. Match the device body to the store: `data-device="iphone"` in App Store iPhone sets, `"duo-outer"` in the iPhone Duo outer-display set, `"duo-inner"` in the iPhone Duo inner-display set, `"android"` in Google Play phone and foldable outer-display sets, `"tablet"` in iPad, Android tablet, and Chromebook sets, `"fold"` in Android foldable inner-display sets; the iPhone Duo is never drawn with the `iphone` or `fold` body; never show an iPhone in a Google Play set or the reverse. Keep the screen large enough to read in story frames. Do not use store badges or competitor logos. Do not use a device frame, headline, or showcase frame for Wear OS screenshots.
 
 #### Showcase frames
 

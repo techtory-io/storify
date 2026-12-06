@@ -24,12 +24,13 @@ Set only the **width**; the height follows from the screen image's aspect ratio.
 | Attribute | Values | Default |
 |---|---|---|
 | `data-screen` | path to a rendered screen in `../screens/...` | required |
-| `data-device` | `iphone`, `android`, `tablet`, `fold` (an opened foldable: iPhone Duo inner display, Android foldable inner display) | `iphone` |
+| `data-device` | `iphone`, `android`, `tablet`, `duo-outer` (iPhone Duo closed, outer display), `duo-inner` (iPhone Duo opened, inner display), `fold` (an opened Android foldable) | `iphone` |
 | `data-style` | `3d` (extruded metal band, buttons, back), `flat` (frame with no thickness), `none` (screen as a rounded card) | `3d` |
-| `data-finish` | `natural`, `black`, `silver`, `gold`, `blue`, `white` | `natural` |
-| `data-cutout` | `island`, `punch`, `none` | by device |
+| `data-finish` | `natural`, `black`, `silver`, `gold`, `blue`, `white`, and the iPhone Duo's own `star-white` and `night-sky` | `natural` |
+| `data-cutout` | `island`, `punch`, `punch-corner` (hole-punch in the top-right corner), `none` | by device |
 | `data-glare` | `off` to remove the glass reflection | on |
 | `data-shadow` | `off` to remove the soft shadow | on |
+| `data-crease` | `off` to remove the faint fold line on `duo-inner` | on |
 | `data-aspect` | `width/height`, only to override the image's own ratio | from image |
 
 Angles are CSS custom properties, set inline or through a pose class:
@@ -57,7 +58,10 @@ Rules:
 - Do not put `filter`, `opacity` below 1, `overflow`, or `mix-blend-mode` on `.sk-device` or its ancestors' 3D context; browsers flatten 3D when those are present and the band disappears.
 - Later elements paint over earlier ones. Order overlapping devices back to front in the HTML.
 - Pick the finish from the brand: `black` or `natural` on vivid backgrounds, `silver` or `white` on dark ones. Do not use a finish as a claim about which phone the app supports.
-- Match the body to the set: `iphone` for App Store iPhone and the iPhone Duo outer display, `android` for Google Play phone and foldable outer display, `tablet` for iPad, Android tablets, and Chromebooks, `fold` for the iPhone Duo inner display and Android foldable inner displays. The `fold` body is a generic opened foldable; it does not draw a hinge or crease and is not a likeness of a specific product.
+- Match the body to the set: `iphone` for App Store iPhone, `duo-outer` for the iPhone Duo outer display, `duo-inner` for the iPhone Duo inner display, `android` for Google Play phone and foldable outer display, `tablet` for iPad, Android tablets, and Chromebooks, `fold` for Android foldable inner displays. Never use `iphone` or `fold` for an iPhone Duo set: the Duo is a different shape from both.
+- **`duo-outer`** is the closed Duo: a short passport-shaped body (84.1 × 117.8 mm) with the matte hinge spine down the left edge and near-square corners there, large round corners on the right, a hole-punch camera in the top-right corner of the screen, and in 3D the two stacked halves with a seam between them. Give it a 1398 × 2034 screen. The camera covers the top-right corner of the screen image, so keep that corner of the replica free of content, as the app's safe area does.
+- **`duo-inner`** is the opened Duo: a thin slab (164.6 × 117.8 mm) with an even bezel, four round corners, no cutout (the camera is under the display), hinge-cover ends breaking the rim at the fold, and a barely visible fold line. A landscape screen (2853 × 2007) draws it in the book pose with the fold vertical; a portrait screen (2007 × 2853) draws the same device turned a quarter turn, fold horizontal, with the buttons moved to match. The fold line is the only thing besides the glass reflection drawn over the screen; remove it with `data-crease="off"`.
+- The `fold` body is a generic opened Android foldable; it does not draw a hinge or crease and is not a likeness of a specific product.
 - A device tilted 45° occupies a square of about (width + height) × 0.71 on each side, roughly 2.3 × its width for a phone. A single hero works at 50–60% of the canvas width; let corners bleed off the canvas rather than shrinking it.
 
 ### Showcase recipes
