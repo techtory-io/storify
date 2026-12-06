@@ -27,12 +27,12 @@
 |---|---|---|---|
 
 ## Screenshot sequence
-| Order | Message | Headline | Supporting line | Real UI capture | Composition idea |
+| Order | Message | Headline | Supporting line | Source screen (file) | Composition idea |
 |---:|---|---|---|---|---|
 
 ## Constraints and risks
 - Unsupported or unclear claims:
-- Missing captures:
+- Screens that cannot be rebuilt from code:
 - Sensitive data concerns:
 - Localization requirements:
 - Store policy risks:

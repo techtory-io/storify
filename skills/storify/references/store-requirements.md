@@ -43,7 +43,7 @@ Current baseline from the official page:
 
 - Upload 3–8 foldable screenshots, PNG/JPEG, up to 8 MB each, with each side 960–3,840 px.
 - For apps, include at least one square 1:1 unfolded inner-screen image, at least one 4:3 landscape unfolded-wide inner-screen image, and at least one 10:16 portrait folded outer-screen image.
-- Capture the actual adaptive layout on foldable emulator profiles. Do not simply stretch or crop the phone screenshot to fake a foldable layout.
+- Replicate the adaptive layout the code defines for foldable window sizes. Do not simply stretch or crop the phone screenshot to fake a foldable layout.
 - Game aspect-ratio requirements differ; consult the live page for the supported orientation and ratios.
 
 ## Google Play other device types
@@ -57,7 +57,7 @@ Current baseline from the official page:
 
 Official source: https://support.google.com/googleplay/android-developer/answer/13393723
 
-- Screenshots must accurately depict the current in-app/in-game experience.
+- Screenshots must accurately depict the current in-app/in-game experience. Storify's screens are rendered from source code, so this depends on replica fidelity: the user should compare them with the real app before submitting.
 - Use taglines only when necessary and keep extra text minimal.
 - Do not claim rankings, awards, store performance, or price/promotional claims.
 - Localize extra overlay copy for each target language.
@@ -66,4 +66,4 @@ Official source: https://support.google.com/googleplay/android-developer/answer/
 
 ## Key distinction
 
-A **native capture device size** and a **store export canvas** are not always the same thing. Capture genuine app UI at a real target simulator/emulator/device resolution where possible, then compose the creative at an exact accepted store canvas. Never distort the UI to fit. For Google Play, some categories specify ranges and aspect ratios rather than per-model exact pixel dimensions; document the chosen export canvas accurately.
+A **device screen size** and a **store export canvas** are not always the same thing. Render each screen replica at a real target device's logical size and scale factor (see `screen-reconstruction.md`), then compose the creative at an exact accepted store canvas. Never distort the UI to fit. For Google Play, some categories specify ranges and aspect ratios rather than per-model exact pixel dimensions; document the chosen export canvas accurately.

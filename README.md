@@ -1,19 +1,20 @@
 # Storify — App Store & Google Play screenshot generator for Claude Code
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.0.0-informational)
+![Version](https://img.shields.io/badge/version-2.0.0-informational)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 
-**Storify is a Claude Code plugin that turns your mobile app's codebase into a finished set of store screenshots for the Apple App Store and Google Play.**
+**Storify is a Claude Code plugin that turns your app's codebase into a finished set of store screenshots for the Apple App Store and Google Play, without running the app.**
 
-Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the code, capture real screens from the running app, design a screenshot campaign around your brand, export every required size, and validate the files against the store rules.
+Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, design a screenshot campaign around your brand, export every required size, validate the files against the store rules, and delete the temporary code.
 
-It works with React Native, Expo, Flutter, and native iOS and Android projects.
+There is no simulator, emulator, device, Xcode, Android Studio, or app build involved. That makes it work for any codebase (SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, and others) on any machine with Python and a Chromium-based browser.
 
 ## Contents
 
 - [Quick start](#quick-start)
 - [What Storify does](#what-storify-does)
+- [How screens are made](#how-screens-are-made)
 - [What you get](#what-you-get)
 - [Example prompts](#example-prompts)
 - [Supported stores and devices](#supported-stores-and-devices)
@@ -37,7 +38,7 @@ claude plugin marketplace add techtory-io/storify
 claude plugin install storify@storify-marketplace
 ```
 
-**2. Install the one Python dependency** (used to validate and preview the exports)
+**2. Install the one Python dependency** (used to flatten, validate, and preview the exports)
 
 ```bash
 python -m pip install Pillow
@@ -63,21 +64,33 @@ Storify writes everything to `output/store-screenshots/` in your project.
 | --- | --- |
 | 1. Understand | Reads manifests, navigation, screens, strings, and theme files to find the features your app really ships. |
 | 2. Plan the story | Picks 5–7 frames that each make one point, and writes short headlines backed by evidence in the code. |
-| 3. Capture | Runs the app on a simulator or emulator and captures genuine screens, using your existing Maestro, Detox, or build workflow where there is one. |
+| 3. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
 | 4. Art direct | Composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo. |
 | 5. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
 | 6. Validate | Checks every file against a named store/device profile and builds a contact sheet for review. |
+| 7. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
+
+## How screens are made
+
+1. Storify reads a screen's component tree, theme tokens, localized strings, and assets, and resolves every value to a literal.
+2. It writes a self-contained HTML replica at the device's logical size (for example 402×874 for an iPhone), loading your real fonts, icons, and images straight from the repository.
+3. `render_html.py` renders it at the device scale factor (3× gives 1206×2622) by driving a headless Chromium browser over the DevTools protocol, using only the Python standard library.
+4. Storify compares the image with the code against a fidelity checklist and fixes differences.
+5. The rendered screens are placed into the store compositions, and the replica code is deleted.
+
+Demo content comes from fixtures, previews, and mock data already in your repository. Where there is none, Storify writes neutral sample content that fits your data model and lists it in the evidence map.
 
 ## What you get
 
 ```text
 output/store-screenshots/
 ├── creative-brief.md        # app summary, brand references, screenshot sequence
-├── evidence-map.md          # every headline traced to a real screen or file
+├── device-matrix.md         # each store/device target and its exact dimensions
+├── evidence-map.md          # every headline and screen traced to source files, plus approximations
 ├── alt-text.md              # alt text for each screenshot
 ├── validation-report.md     # pass/fail per device profile
-├── raw/                     # untouched original app captures
-├── source/                  # editable HTML/CSS/SVG compositions
+├── screens/                 # app screens rendered from code, at device resolution
+├── source/                  # editable HTML/CSS/SVG store compositions
 ├── preview/contact-sheet.jpg
 ├── app-store/iphone/<locale>/01-...jpg
 └── google-play/phone/<locale>/01-...png
@@ -132,13 +145,21 @@ These profiles are baselines last checked on 2026-12-06. Store rules change, so 
 
 - [Claude Code](https://claude.com/claude-code)
 - Python 3 with [Pillow](https://pypi.org/project/pillow/)
-- A way to run your app: the iOS Simulator, an Android emulator, or a connected test device, plus your project's normal build tools
+- Any Chromium-based browser: Chrome, Edge, Brave, or Chromium. If none is installed, `npx playwright install chromium` downloads a private copy.
 
-If the app cannot be run, Storify still produces the creative brief and tells you exactly what blocked the capture. It will not invent screens to fill the gap.
+That is the whole list. You do not need Xcode, Android Studio, an SDK, a simulator, an emulator, a device, Node.js, or a working build of your app.
 
 ## Validate screenshots yourself
 
-The validator and contact-sheet scripts work on their own, with or without Claude. From this repository:
+The renderer, validator, and contact-sheet scripts work on their own, with or without Claude. From this repository:
+
+```bash
+python skills/storify/scripts/render_html.py --check
+```
+
+```bash
+python skills/storify/scripts/render_html.py frame.html -o 01-home.png --width 1206 --height 2622
+```
 
 ```bash
 python skills/storify/scripts/validate_store_screenshots.py --list-profiles
@@ -156,10 +177,11 @@ The validator checks image count, exact pixel dimensions, file size, and that no
 
 ## Principles
 
-- **Real screens only.** Storify captures the running app. It never fabricates UI, charts, metrics, or testimonials.
+- **Replicate, never invent.** Every screen is a translation of your real code. Storify never adds a screen, control, chart, metric, or testimonial that the code does not contain.
+- **Honest about the method.** The report says the screens were rendered from code and lists every approximation, so you can check them against the real app.
 - **No unsupported claims.** Every headline must be backed by the code, the shipped UI, or something you provided. No invented ratings, awards, or user counts.
 - **Your brand, not a template.** Compositions are built from your app's actual palette, typography, and assets.
-- **Your project stays safe.** Storify does not overwrite app source, commit, change dependencies, touch production accounts, or upload to the stores without your permission.
+- **Your project stays safe.** Replica code lives in a temporary work folder and is deleted at the end. Storify does not modify app source, commit, change dependencies, touch production accounts, or upload to the stores without your permission.
 - **No approval promises.** Storify checks the published technical requirements. Only Apple and Google decide what gets accepted.
 
 ## FAQ
@@ -168,19 +190,28 @@ The validator checks image count, exact pixel dimensions, file size, and that no
 No. It produces the files and a validation report. You upload them.
 
 **Which frameworks are supported?**
-Any mobile project Claude Code can build and run locally, including React Native, Expo, Flutter, native iOS (Swift/SwiftUI), and native Android (Kotlin/Java). Storify inspects the project first and does not assume a framework.
+Any project whose UI is defined in code: SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, and others. Storify reads the code instead of running it, so the framework and language do not matter.
 
 **Can it generate localized screenshots?**
 Yes. Ask for the locales you want. Each locale is exported as its own set, and the in-app UI language is kept consistent with the overlay copy.
 
-**Do I need a Mac?**
-Only for iOS captures, since the iOS Simulator requires macOS. Android captures work anywhere the Android emulator runs.
+**Do I need a Mac, Xcode, or Android Studio?**
+No. Nothing is built or run. iOS screenshots can be made on Windows or Linux; the only difference is that Apple's San Francisco font is not available there, so Storify uses the closest substitute and tells you.
+
+**Are these real screenshots?**
+They are faithful renders of your screens made from your source code, not captures from a device. Both stores require screenshots to show the actual app experience, so compare the `screens/` images with your app before you submit. If something differs, tell Storify what to fix, or give it a genuine screenshot of that screen to use instead.
+
+**What can't be rebuilt from code?**
+Screens whose content only exists at runtime: server-driven UI, remote web views, maps, camera views, and game scenes built by an engine. Storify picks another screen for that part of the story or asks you for one real screenshot. Apple's SF Symbols cannot be loaded in a browser either, so those icons are drawn as close matches and listed in the report.
+
+**Can I still use real device captures?**
+Yes. Drop genuine screenshots into the conversation or ask for device captures explicitly. Storify uses them in place of the rendered screens.
 
 **Can I edit the designs afterwards?**
-Yes. The editable HTML/CSS/SVG sources are in `output/store-screenshots/source/`.
+Yes. The editable HTML/CSS/SVG store compositions are in `output/store-screenshots/source/`. Only the temporary screen replicas are deleted; ask Storify to keep them if you want them too.
 
 **Will it change my app's code?**
-Not without asking. If a screen needs a demo route or fixture, Storify proposes the smallest temporary change and waits for your permission.
+No. Storify only reads your code. Everything it writes goes under `output/store-screenshots/`.
 
 ## Updating and uninstalling
 

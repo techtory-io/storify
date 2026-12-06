@@ -4,8 +4,8 @@
 Requires Pillow: python -m pip install Pillow
 
 Examples:
-  python scripts/validate_store_screenshots.py output/google-play/phone/en --platform google-play
-  python scripts/validate_store_screenshots.py output/app-store/iphone/en --platform apple --expected-size 1290x2796
+  python scripts/validate_store_screenshots.py --list-profiles
+  python scripts/validate_store_screenshots.py output/store-screenshots/app-store/iphone/en --profile apple-iphone-required-portrait
 """
 
 from __future__ import annotations

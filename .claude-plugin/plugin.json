@@ -1,8 +1,8 @@
 {
   "name": "storify",
   "displayName": "Storify",
-  "version": "1.0.0",
-  "description": "Turn a mobile app codebase into an artistic, informative, technically validated App Store and Google Play screenshot campaign.",
+  "version": "2.0.0",
+  "description": "Turn any app codebase into an artistic, technically validated App Store and Google Play screenshot campaign by rendering the screens from source code. No simulator, emulator, device, or build required.",
   "license": "MIT",
   "keywords": [
     "app-store",
@@ -11,6 +11,9 @@
     "mobile-apps",
     "react-native",
     "expo",
+    "flutter",
+    "swiftui",
+    "jetpack-compose",
     "marketing-assets"
   ]
 }

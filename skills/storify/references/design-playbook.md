@@ -2,7 +2,7 @@
 
 ## Strategic hierarchy
 
-A store screenshot is a small advertising surface, not a product manual. A viewer should understand the main promise quickly, then see evidence in the real app UI.
+A store screenshot is a small advertising surface, not a product manual. A viewer should understand the main promise quickly, then see evidence in the app's UI, rendered faithfully from its code.
 
 Use this hierarchy in most frames:
 
@@ -17,7 +17,7 @@ Develop at least two internally distinct directions before choosing a final camp
 
 ### A. Editorial / premium
 - Strong typography, generous whitespace, precise alignment.
-- Large-scale type paired with one focused app capture.
+- Large-scale type paired with one focused app screen.
 - Restrained colors and a confident visual rhythm.
 - Best for productivity, finance, health, lifestyle, and premium utilities.
 
@@ -54,10 +54,10 @@ Choose based on the actual brand and audience rather than forcing all apps into 
 
 ## Product authenticity
 
-- The app screenshot is evidence. Never paint over it to change functionality.
+- The rendered screen is evidence. It must match the code; never alter it in the composition to change functionality.
 - Do not insert fabricated notifications, ratings, charts, transaction values, user avatars, messages, achievements, or health data.
 - Synthetic demo data is acceptable only when it accurately reflects supported functionality and is clearly non-personal.
-- If a chart or data visualization is shown, verify the labels and values are from actual app output or a documented synthetic fixture.
+- If a chart or data visualization is shown, verify the labels and values come from a repository fixture or a documented synthetic dataset, and that the drawing matches them.
 - Do not include third-party trademarks, recognizable characters, or stock imagery without rights/permission.
 
 ## Common mistakes to reject
@@ -67,7 +67,7 @@ Choose based on the actual brand and audience rather than forcing all apps into 
 - Screens that are too small to read.
 - Repeated layouts that make a set feel templated.
 - Claims such as “#1”, “best”, “award-winning”, guaranteed results, or unverified user counts.
-- Mockups that show an app screen not found in the current product.
+- Screens, controls, or states that are not in the current code.
 - Tiny legal disclaimers, misleading before/after comparisons, or unclear feature descriptions.
 - UI crops that remove the context needed to understand the feature.
 

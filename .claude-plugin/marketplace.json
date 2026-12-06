@@ -8,7 +8,7 @@
     {
       "name": "storify",
       "source": "./",
-      "description": "Create artistic, evidence-based, store-ready screenshots directly from a mobile app repository."
+      "description": "Create artistic, evidence-based, store-ready screenshots directly from an app's source code, with no simulator, emulator, or build."
     }
   ]
 }
