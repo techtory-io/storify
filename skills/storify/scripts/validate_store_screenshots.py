@@ -76,6 +76,9 @@ def main() -> int:
             print(f"ERROR: Unknown profile '{args.profile}'. Run with --list-profiles.")
             return 2
         profile = profiles[args.profile]
+        if profile.get("kind") == "video":
+            print(f"ERROR: '{args.profile}' is a video profile. Use scripts/validate_store_video.py.")
+            return 2
         platform = profile["platform"]
         accepted_sizes = {tuple(size) for size in profile["dimensions"]}
         min_count = profile.get("min_count", 1)
