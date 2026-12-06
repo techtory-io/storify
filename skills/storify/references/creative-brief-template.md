@@ -24,6 +24,9 @@
 - Visual mood:
 - Background:
 - Showcase frames per set, and which screens they show:
+- Store videos chosen (App Store header / App Store search results / Google Play intro / none):
+- Length of each video in seconds, as the user chose it (App Store 5–30; Google Play 30 by default):
+- Video sound (silent / bundled music with credit / the user's own track), per store:
 - Which of the above were defaults because nobody answered:
 
 ## Social proof (user-supplied facts only)

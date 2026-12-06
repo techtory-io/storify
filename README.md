@@ -4,7 +4,7 @@
 ![Version](https://img.shields.io/badge/version-2.3.0-informational)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 
-**Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
+**Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, store videos (App Store header and search results videos of 5–30 seconds and the Google Play intro video, at the length you choose), and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
 
 Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, study your competitors and the keywords people search for, write the listing text, design a screenshot campaign and feature graphic around your brand, export every size you choose, validate the files and the text against the store rules, and delete the temporary code.
 
@@ -69,6 +69,7 @@ Storify writes everything to `storify/` in your project.
 | 5. Rebuild screens | Translates each screen's code (layout, tokens, strings, assets, demo data) into a temporary HTML/CSS/JS replica and renders it at device resolution in a headless browser. |
 | 6. Art direct | Designs the App Store product page header (3840×1646) and search results image (3840×2560), keeping the subject inside Apple's art safe areas, and the Google Play feature graphic (1024×500), and composes each frame in editable HTML/CSS/SVG using your app's own colors, fonts, and logo, plus showcase frames for every store and device with screens on devices tilted 45° and blurred pieces of your app's own UI floating in the background. |
 | 7. Export | Renders each device family at exact pixel dimensions, flattened with no alpha channel. |
+| 7b. Videos (optional) | Asks which store videos you want and how long each should be, storyboards them from the same rendered screens, builds each as an HTML composition with [Hyperframes](https://hyperframes.heygen.com/), and renders the App Store header and search results videos (5–30 s loops) and the Google Play intro video (30 s by default), with a thumbnail and a YouTube upload sheet. |
 | 8. Validate | Checks every file against a named store/device profile, checks the listing text against character limits and metadata-policy patterns, and builds a contact sheet for review. |
 | 9. Clean up | Deletes the temporary replica code. Your app's source is never touched. |
 
@@ -102,9 +103,13 @@ storify/
 ├── preview/contact-sheet.jpg
 ├── app-store/header/<locale>/header.png                  # product page header
 ├── app-store/search-results/<locale>/search-result.png   # search results image
+├── app-store/header-video/<locale>/header.mp4            # when chosen: 5–30 s loop
+├── app-store/search-results-video/<locale>/search-result.mp4
 ├── app-store/iphone/<locale>/01-hero.png, 02-...png
 ├── app-store/iphone-duo-outer/, iphone-duo-inner/, ipad-13/   # when chosen
 ├── google-play/feature-graphic/<locale>/feature-graphic.png
+├── google-play/preview-video/<locale>/preview-video.mp4, thumbnail.jpg, youtube-upload.md   # when chosen
+├── video/                   # plan, storyboards, briefs, and the editable Hyperframes projects
 ├── google-play/phone/<locale>/01-hero.png, 02-...png
 └── google-play/tablet-7/, tablet-10/, foldable/               # when chosen
 ```
@@ -118,6 +123,20 @@ Storify fetches real competitor listings from both stores for your launch countr
 ### Devices
 
 Storify asks which devices you want before it designs anything, and tells you what your code supports. iPhone medium display is always produced because Apple requires it. Tablets, Chromebook, foldables, iPhone large display, iPhone Duo (outer and inner display), and iPad are produced when you choose them or when the store requires them for your app. Each size is rendered from the layout your code defines for that width, never from a stretched phone image.
+
+### Store videos
+
+Storify asks which videos you want and how long each should be, then makes them from the same rendered screens as the screenshots:
+
+| Video | Canvas (px) | Length | Notes |
+| --- | --- | --- | --- |
+| App Store product page header | 3840×1646 | 5–30 s, you choose (15 s suggested) | Loops, muted by default, subject kept inside Apple's art safe area |
+| App Store search results | 3840×2560 | 5–30 s, you choose | Loops, always muted |
+| Google Play intro (preview) video | 1920×1080, or 1080×1920 | you choose (30 s suggested) | Uploaded by you to YouTube; the first 30 s autoplay muted |
+
+The method is the one the [brag](https://github.com/latent-spaces/brag) skill uses for launch videos: a plan and storyboard, a composition brief, a [Hyperframes](https://hyperframes.heygen.com/) HTML composition, a `hyperframes check` gate, a local render, and a poster frame. Every scene shows your real screens, every transition follows a route your code has, and nothing is uploaded for you. Videos are silent on the App Store by default; the Google Play video can use a bundled track (credit required), your own track, or no sound.
+
+Storify does not make App Store app previews (the 15–30 s per-device videos): Apple requires those to be captured from the running app.
 
 ### Featured badges and ratings
 
@@ -193,13 +212,23 @@ These profiles are baselines last checked on 2026-12-06. Store rules change, so 
 - [Apple creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications) (header and search results)
 - [Google Play preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151)
 
+Video profiles (`validate_store_video.py --list-profiles`): `apple-product-page-header-video`, `apple-search-results-video`, `google-play-preview-video-landscape`, `google-play-preview-video-portrait`.
+
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code)
 - Python 3 with [Pillow](https://pypi.org/project/pillow/)
 - Any Chromium-based browser: Chrome, Edge, Brave, or Chromium. If none is installed, `npx playwright install chromium` downloads a private copy.
 
-That is the whole list. You do not need Xcode, Android Studio, an SDK, a simulator, an emulator, a device, Node.js, or a working build of your app.
+That is the whole list for screenshots, graphics, and listing text. You do not need Xcode, Android Studio, an SDK, a simulator, an emulator, a device, Node.js, or a working build of your app.
+
+The optional store videos also need:
+
+- Node.js 22.19 or later
+- [FFmpeg](https://ffmpeg.org/) on `PATH`
+- The Hyperframes CLI, which `npx hyperframes` downloads on first use (check it with `npx hyperframes doctor`)
+
+If these are missing, Storify still delivers everything else, plus the video plan and storyboards.
 
 ## Validate screenshots yourself
 
@@ -259,7 +288,7 @@ From your app's own vocabulary, the titles and descriptions of the competitors t
 It asks. If your code has tablet or adaptive layouts, Storify recommends them and renders those layouts. If it has none, it tells you the tablet set would show the phone layout at tablet width and lets you decide.
 
 **Does it make an App Store feature graphic?**
-The App Store has no feature graphic, but since iOS 27 it has two similar optional images: the product page header and the search results image. Storify makes both (or one universal image for both places) and keeps the subject inside Apple's art safe areas. It makes still images, not the video versions.
+The App Store has no feature graphic, but since iOS 27 it has two similar optional images: the product page header and the search results image. Storify makes both (or one universal image for both places) and keeps the subject inside Apple's art safe areas. It also makes the video versions (5–30 seconds, at the length you choose) when you ask for them.
 
 **Which frameworks are supported?**
 Any project whose UI is defined in code: SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, and others. Storify reads the code instead of running it, so the framework and language do not matter.
@@ -311,6 +340,12 @@ claude --plugin-dir .
 
 Then run `/storify:storify` in that session. When you change anything under `skills/storify/`, bump `version` in `.claude-plugin/plugin.json`.
 
+## Credits
+
+- Video method: the plan → brief → Hyperframes workflow follows the [brag](https://github.com/latent-spaces/brag) skill (MIT).
+- Video rendering: [Hyperframes](https://hyperframes.heygen.com/).
+- Bundled music: "Happy Beats / Business Moves" Vol. 10 and 11 by Sascha Ende, [ende.app](https://ende.app/en), CC BY 4.0. A video that uses a track must carry the credit "Music: Sascha Ende, ende.app (CC BY 4.0)".
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled music in `skills/storify/assets/music/` is licensed separately under CC BY 4.0; see the README in that folder.

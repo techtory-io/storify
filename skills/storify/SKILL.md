@@ -1,6 +1,6 @@
 ---
 name: storify
-description: Turns any app codebase into a complete, store-ready App Store and Google Play listing. It renders faithful replicas of the app's screens from the UI code in a headless browser and produces the screenshot campaign for every device family (iPhone, iPhone Duo, iPad, Android phone, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, and the full ASO package (competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a required/optional submission checklist). No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots, a feature graphic, store listing text, keywords, or ASO directly from a repository.
+description: Turns any app codebase into a complete, store-ready App Store and Google Play listing. It renders faithful replicas of the app's screens from the UI code in a headless browser and produces the screenshot campaign for every device family (iPhone, iPhone Duo, iPad, Android phone, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, the store videos (App Store header and search results videos of 5 to 30 seconds, and the Google Play intro video), and the full ASO package (competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a required/optional submission checklist). No simulator, emulator, device, app build, or human capture is needed, and the repository's language or framework does not matter. Invoke when the user says “storify the codebase”, “let’s storify this app”, runs /storify, or asks to create, redesign, generate, localize, or export app-store screenshots, a feature graphic, a store video, store listing text, keywords, or ASO directly from a repository.
 user-invocable: true
 ---
 
@@ -8,11 +8,11 @@ user-invocable: true
 
 ## Mission
 
-Turn an existing app into a complete, high-converting store listing using its source code: the screenshot campaign for every device family the app supports, the App Store product page header and search results images, the Google Play feature graphic, and the listing text and metadata, written from competitor and keyword research. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
+Turn an existing app into a complete, high-converting store listing using its source code: the screenshot campaign for every device family the app supports, the App Store product page header and search results images, the Google Play feature graphic, the store videos, and the listing text and metadata, written from competitor and keyword research. Read the repository, understand each screen's UI, rebuild those screens as temporary HTML/CSS/JS replicas, render them to images in a headless browser, compose the store frames around them, and then delete the temporary replica code.
 
 Work as an App Store Optimization lead would: the listing has to be found (the right keywords in the indexed fields) and chosen (icon, name, first three screenshots, description). Every asset and every line of copy serves one of those two.
 
-This makes Storify independent of the app's toolchain. It does not build or run the app, and it does not need Xcode, Android Studio, a simulator, an emulator, a connected device, free disk space for SDKs, or a person to tap through screens. It works the same for Swift/SwiftUI, UIKit, Kotlin/Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, or anything else whose UI is described in code.
+This makes Storify independent of the app's toolchain. It does not build or run the app, and it does not need Xcode, Android Studio, a simulator, an emulator, a connected device, free disk space for SDKs, or a person to tap through screens. The optional store videos are animated from the same rendered screens and need Node.js and FFmpeg, nothing from the app's toolchain. It works the same for Swift/SwiftUI, UIKit, Kotlin/Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, Ionic, or anything else whose UI is described in code.
 
 The goal is not to make generic device mockups. The goal is to make a potential user understand the app's strongest real benefits in a few seconds, while making the screenshot sequence visually distinctive and credible.
 
@@ -26,7 +26,7 @@ Script paths in this file (`scripts/...`) and reference paths (`references/...`)
 
 1. **Replicate, never invent.** Every screen replica is a translation of real code: the same layout, components, strings, colors, fonts, icons, images, and states that the source defines. Never add a screen, control, chart, metric, testimonial, or capability that the code does not contain. A replica that looks better than the app but differs from it is a failure.
 2. **Do not make unsupported claims.** Every headline and feature claim must be supported by the codebase, product copy, or user-provided evidence. Do not invent rankings, awards, ratings, health outcomes, financial results, user counts, guarantees, or performance claims. Featured badges, star ratings, review counts, download counts, and press quotes appear only when the user supplied the exact wording and figures in the creative interview (Phase 2), and only on stores whose rules allow them.
-3. **Do not depend on the app's toolchain.** Do not build, install, or launch the app, and do not start a simulator or emulator, unless the user explicitly asks for device captures. The only runtime needed is the bundled renderer (`scripts/render_html.py`), which needs Python 3 and any Chromium-based browser.
+3. **Do not depend on the app's toolchain.** Do not build, install, or launch the app, and do not start a simulator or emulator, unless the user explicitly asks for device captures. The only runtime the still assets need is the bundled renderer (`scripts/render_html.py`), which needs Python 3 and any Chromium-based browser. The store videos, when the user chooses them, also need Node.js 22.19 or later, FFmpeg, and the Hyperframes CLI (`npx hyperframes`); ask before the first download.
 4. **Replica code is temporary.** Write screen replicas only inside the Storify work folder, never into the app's source tree, and delete them once the screen images are rendered and reviewed.
 5. **Research honestly.** Competitor facts come from store pages fetched in this run or from the user, never from memory. Never invent search volumes, ranks, difficulty scores, or conversion numbers; describe demand by the evidence observed. Never use another company's brand, app name, or trademark in any listing field, visible or hidden.
 6. **Preserve brand DNA.** Use the app's actual palette, typography, logo, iconography, illustration style, and spacing. Improve presentation without replacing the identity with a generic gradient/template aesthetic.
@@ -47,6 +47,7 @@ Script paths in this file (`scripts/...`) and reference paths (`references/...`)
 - Ask which device families to produce in the interview (Phase 2); never add tablet, iPad, iPhone Duo, or foldable sets silently, and never skip one the store requires for the app's targets. When nobody can answer, select the minimum required device families for the app. Use a named profile from `references/store-dimension-profiles.json`. Record the exact pixel dimensions, selected device family, orientation, source URL, and date checked in the delivery report. Do not treat a generic aspect-ratio check as proof of exact-size compliance.
 - If the user supplies genuine screenshots of the current app, use them: as the screen images for those screens when they are good enough, and as fidelity references for the replicas of the others.
 - Always run the creative interview (Phase 2) before designing anything. Outside that interview, ask a question only when a missing choice blocks safe or correct work; otherwise infer a sensible default, state it in the brief, and proceed.
+- Ask which store videos to make and how long each should be (Phase 2); never choose a video length silently when someone can be asked. Videos are made only when chosen and when the video tooling is available (Phase 0).
 - Every store/device/locale set gets showcase frames with devices tilted 45° (Phase 6) in addition to the story frames, unless the user declines them in the interview.
 
 ## Workflow
@@ -60,6 +61,8 @@ python scripts/render_html.py --check
 ```
 
 It prints the browser it will use and whether Pillow is installed. If no browser is found, tell the user the two options the error names (install any Chromium-based browser, or `npx playwright install chromium`) and continue with Phases 1–4 while they decide. If Pillow is missing, ask before installing it (`python -m pip install Pillow`).
+
+Also note whether the video tooling is present, so the interview can offer videos honestly: `node --version` (22.19 or later) and `ffmpeg -version`. Do not download anything yet; `npx hyperframes doctor` runs in Phase 7b after the user has chosen a video and agreed to the download.
 
 ### Phase 1 — Understand the repository
 
@@ -108,6 +111,13 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 11. **App Store header and search result.** (Ask whenever the App Store is in scope.) Apple's two optional creative assets for iOS 27 and iPadOS 27 or later: the image at the top of the product page and the image shown with the app in search results. Both, as two dedicated images (recommended) / one universal image used in both places / header only / neither.
 12. **Listing and ASO.** Full package (recommended: competitor study, keywords, all listing text, header and search result images, feature graphic, checklist) / listing text without web research / screenshots and graphics only. Then ask for what cannot be found in code: the launch countries, three to five competitors the user already knows (optional), any existing listing URL, an ASO-tool keyword export if they have one, and the support, marketing, and privacy-policy URLs.
 
+**Round 4 — store videos** (ask whenever the user did not rule videos out; one call)
+
+13. **Which videos.** (Multi-select; offer only the stores in scope.) App Store product page header video / App Store search results video / Google Play intro video / none. Say what each is: the two App Store videos replace the still header and search results images for people on iOS 27 or iPadOS 27 or later, loop, and play muted; the Google Play intro video is uploaded to the user's YouTube channel and its first 30 seconds autoplay muted on the listing. Say what Phase 0 found about Node.js and FFmpeg.
+14. **App Store video length.** (When an App Store video was chosen.) Apple accepts 5 to 30 seconds. 15 seconds (recommended) / 8 seconds, a short loop / 20 seconds / 30 seconds, the maximum. Accept any whole number from 5 to 30 typed as another answer, and a different length for the header and the search results video if the user wants one; reject anything outside 5–30 and ask again.
+15. **Google Play intro video length.** (When it was chosen.) 30 seconds (recommended: all of it autoplays) / 20 seconds / 45 seconds / 60 seconds. Accept another length from 10 to 120 seconds; say that only the first 30 seconds autoplay. Ask landscape or portrait only when the app is portrait-only; otherwise use landscape.
+16. **Sound.** Both stores start videos muted. Silent on the App Store and bundled music on Google Play (recommended) / bundled music everywhere / my own track / silent everywhere. Say that the bundled tracks are CC BY 4.0 and need the credit "Music: Sascha Ende, ende.app (CC BY 4.0)" wherever the video is published, which the YouTube description can carry and the App Store placements cannot.
+
 **Follow up for facts.** For every "yes" in round 2, ask for the exact text and figures and where they come from: the precise accolade wording and year, the rating to one decimal and which store and country it is from, the count as it should be printed, the quote verbatim with its attribution. Offer to read them from the public store listing if the user gives the URL. Never estimate, round up, or fill in a figure yourself. If the user cannot supply a fact, leave that element out and say so.
 
 **Apply the store rules to the answers.**
@@ -115,9 +125,9 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 - **Google Play:** the Metadata policy and preview-asset guidance do not allow screenshots that show or suggest store performance, rankings, awards, accolades, user testimonials, ratings, download counts, or price and promotion wording. Leave every social-proof element out of the Google Play sets by default, tell the user why, and replace it with a benefit headline. Add them to Google Play only if the user insists after hearing this, and record the policy risk in the delivery report.
 - Google also discourages device imagery in Play screenshots. If the user chose a device style, use it on both stores and note this in the report; if they left it to you, use the 3D device for Apple story frames and the frameless card for Google Play story frames. Showcase frames use a device body on both stores (the user's chosen style, or 3D when they left it to you).
 
-**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, the App Store header and search results images as two dedicated images, and the full listing package. Record that these were defaults.
+**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, the App Store header and search results images as two dedicated images, and the full listing package. For videos, when the request asked for them or for the complete package and the video tooling is present: the App Store header and search results videos at 15 seconds each, silent, and the Google Play intro video at 30 seconds, landscape, with bundled music; otherwise no video. Record that these were defaults, including each length.
 
-Write the answers into the "Creative choices" section of `creative-brief.md`, with the source of every social-proof fact.
+Write the answers into the "Creative choices" section of `creative-brief.md`, with the source of every social-proof fact and the chosen videos with the length of each in seconds.
 
 ### Phase 3 — ASO research and store listing
 
@@ -127,7 +137,7 @@ Read `references/aso-playbook.md` and `references/store-listing-template.md`. Do
 2. **Research keywords.** Build the candidate list, score each term on relevance, demand signal, competition, and evidence in the app, and choose where each one goes. Demand is described by observed evidence (search suggestions, competitor usage, the user's tool export), not by invented numbers.
 3. **Filter every term** through the legal and policy list in the playbook: no competitor or third-party brand names, no trademarks the developer does not own, no licensed names, no banned promotional wording. Screen doubtful terms against the trademark databases for the launch markets, record what was checked, and flag what remains uncertain for the user. State that this is a screening step, not legal advice.
 4. **Write the listing** for each store and locale: App Store name, subtitle, keyword field, promotional text, description, What's New, categories; Google Play title, short description, full description, category, up to five tag proposals, release notes, alt text. Follow the field rules in the playbook. Every claim must be in the feature evidence table from Phase 1.
-5. **Add the optional items that raise conversion** when they apply: in-app event text, custom product page or custom store listing ideas, a video shot list, and a post-launch test plan.
+5. **Add the optional items that raise conversion** when they apply: in-app event text, custom product page or custom store listing ideas, a video shot list (only when no store video was chosen; chosen videos get a full storyboard in Phase 7b), and a post-launch test plan.
 6. **Review what the code says about the rest of the listing:** the icon at small size against the competitors' icons, permissions and SDKs that will appear in the privacy label or Data safety form, whether a review prompt exists, bundle size. Report findings; do not change the app.
 7. **Write the files** in `storify/listing/` as the template describes, then check them:
 
@@ -183,8 +193,9 @@ Read `references/screen-reconstruction.md` before starting this phase. It has th
    Each job gives the logical viewport and the device scale factor, for example `{"html": "01-home.html", "output": "../../screens/iphone/en/01-home.png", "width": 402, "height": 874, "scale": 3}`. Fix every warning the renderer prints (missing asset, failed font, script error, unintended overflow) and re-render.
 6. **Review each rendered screen against the code.** Open the PNG and go through the fidelity checklist element by element with the source open. Compare with any genuine screenshot you found. Iterate until nothing in the image contradicts the code.
 7. **Render every required variant** as its own replica pass: each locale (using that locale's real strings, including right-to-left layout where the app supports it), each device family (using the layout the code defines for that size class, not a stretched phone layout), and each orientation.
-8. **Note the components worth floating.** While the replicas still exist, record for each screen the position and size of three or four distinctive components (as percent of the viewport) and their corner radii in `evidence-map.md`. Phase 6 crops these from the rendered screens for the floating background elements.
-9. **Log every approximation** in `evidence-map.md`: substituted fonts or icons, native controls drawn by hand, synthetic data, states assumed, and anything the code computes at runtime that could not be determined statically.
+8. **Render the extra states the videos need.** When a store video was chosen, read the flow in `references/video-playbook.md` (Step 1) now and render every additional state its storyboard will show: the screen before and after an action, a taller render of a scrolling screen, the next screen in a route. The replicas are deleted in Phase 9, so a state not rendered now cannot be shown later. Save them under `screens/<family>/<locale>/video/`.
+9. **Note the components worth floating.** While the replicas still exist, record for each screen the position and size of three or four distinctive components (as percent of the viewport) and their corner radii in `evidence-map.md`. Phase 6 crops these from the rendered screens for the floating background elements.
+10. **Log every approximation** in `evidence-map.md`: substituted fonts or icons, native controls drawn by hand, synthetic data, states assumed, and anything the code computes at runtime that could not be determined statically.
 
 The rendered images in `storify/screens/` are the screen evidence for Phase 6. The replica HTML is deleted in Phase 9.
 
@@ -252,7 +263,7 @@ Apple calls these creative assets. They are optional, separate from screenshots,
 - **Universal.** Its safe area is a small part of a very large canvas (about a quarter of the width). Choose it only when the user asked for one image for both places, and say that two dedicated images frame the subject better.
 - The same honesty rules apply: every screen shown is a rendered replica of the real app, every claim has evidence, and Apple's badges, logo, and award artwork are never reproduced. Social proof follows the Apple rules from the interview.
 - After export, draw the safe area on each and look at the result (Phase 8).
-- Apple also accepts video (5–30 s) in both places. Storify makes the still images only.
+- Apple also accepts video (5–30 s) in both places. When the user chose them, make the videos in Phase 7b; make the still images as well, since they are the fallback and the source of the videos' opening frame.
 
 Build each composition as an HTML/CSS/SVG file in `storify/source/` that places the rendered screen image (`../screens/...png`) with an `<img>` tag. Compositions are sized in exact store pixels and rendered at scale 1. Set `overflow: hidden` on `body` when elements bleed off the canvas on purpose. Preserve a shared design system for the whole set (one shared CSS file), but allow individual frames to have different compositions when the story calls for it.
 
@@ -274,6 +285,33 @@ Check the official current requirements immediately before exporting. Use `refer
 9. Export separate device-family folders, each containing its story frames and its own showcase frames. Confirm the total per folder is within the store's maximum.
 10. Do not reuse one phone image as the tablet or foldable experience unless the app's code and official device requirements genuinely support that same presentation.
 11. The renderer flattens every export to an opaque image with no alpha channel. Localize overlay copy as separate export sets when requested and keep the in-app UI language consistent with the selected locale. Create alt text for each screenshot; Google Play guidance is currently 140 characters or less.
+
+### Phase 7b — Store videos
+
+Do this phase only for the videos the user chose in the interview. Read `references/video-playbook.md` first and follow it; this is the summary.
+
+The method is plan → storyboard → composition brief → Hyperframes → check → render → poster: Storify decides the story, the source material, the lengths, and the store rules, and Hyperframes (HTML compositions animated with GSAP, rendered to MP4 in headless Chrome) builds and renders.
+
+| Video | Profile | Canvas (px) | Length | Output |
+|---|---|---|---|---|
+| App Store product page header | `apple-product-page-header-video` | 3840 × 1646, exact | 5–30 s, as chosen | `app-store/header-video/<locale>/header.mp4` |
+| App Store search results | `apple-search-results-video` | 3840 × 2560 (1920 × 1280 accepted) | 5–30 s, as chosen | `app-store/search-results-video/<locale>/search-result.mp4` |
+| Google Play intro video | `google-play-preview-video-landscape` or `-portrait` | 1920 × 1080 or 1080 × 1920 | as chosen, 30 s by default | `google-play/preview-video/<locale>/preview-video.mp4` |
+
+1. **Check the tooling.** Node.js 22.19 or later, FFmpeg, then, with the user's agreement to the download, `npx hyperframes doctor`. If it cannot be met, write the plan and storyboard, skip the render, and say so.
+2. **Plan.** Write `storify/video/video-plan.md`: the flow worth showing (entry → key action → result, each beat mapped to a rendered screen and a real route in the code), the sound choice, and one storyboard per video whose scene durations sum exactly to the chosen length.
+3. **Brief.** Write one `storify/video/composition-brief-<asset>-<locale>.md` per video.
+4. **Compose.** Scaffold one Hyperframes project per video in `storify/video/source/<asset>-<locale>/`, at the exact store canvas, using the rendered screens, the kit, and the campaign's shared CSS. Load the Hyperframes skills when they are installed.
+5. **Gate and render.** `npx hyperframes check` must pass with zero errors; look at `snapshot --review` stills; render a draft, then `--quality delivery --fps 30`.
+6. **Finish.** App Store videos: confirm the loop (last frame equals frame 0), save frame 0 as the poster, and check frames against the art safe area. Google Play video: pick the strongest settled frame as `thumbnail.jpg`, bake it as frame 0, and write `youtube-upload.md` with the title, description, music credit, and the required YouTube settings.
+
+Rules that hold for every video:
+- Every scene shows rendered screens of the real app. Every transition between screens follows a route the code has. No invented UI, interaction, or in-app animation.
+- Every line of copy is in the feature evidence table, holds long enough to read, and contains no call to action, price, promotion, ranking, or superlative.
+- The video works with the sound off.
+- App Store: subject and text inside the art safe area for the whole timeline; a seamless loop; no repetition of the name, icon, or subtitle; social proof only as supplied in the interview.
+- Google Play: the app on screen within the first 10 seconds; at least 80% of the running time shows the app; nothing essential after 30 seconds; no hands or fingers; no social proof, ratings, or awards other than a Google Play award the user holds.
+- Never upload, share, or publish a video. Rendering stays on this machine.
 
 ### Phase 8 — Validate and review
 
@@ -301,6 +339,15 @@ python scripts/draw_safe_area.py storify/app-store/header/<locale>/header.png --
 python scripts/draw_safe_area.py storify/app-store/search-results/<locale>/search-result.png --profile apple-search-results -o storify/preview/search-result-safe-area-<locale>.jpg
 ```
 
+And every store video, with the length the user chose:
+
+```bash
+python scripts/validate_store_video.py --list-profiles
+python scripts/validate_store_video.py storify/app-store/header-video/<locale> --profile apple-product-page-header-video --expect-duration <seconds>
+python scripts/validate_store_video.py storify/app-store/search-results-video/<locale> --profile apple-search-results-video --expect-duration <seconds>
+python scripts/validate_store_video.py storify/google-play/preview-video/<locale> --profile google-play-preview-video-landscape --expect-duration <seconds>
+```
+
 Use the corresponding profile for every device family and orientation. Profiles containing a list of Apple dimensions accept only one of the official exact sizes; Google profiles enforce the selected exact export canvas plus the live platform constraints encoded in the profile. If the live official requirements change, update the profile JSON first and then validate against the new profile. A legacy `--expected-size` check is not enough to establish store/device compliance.
 
 After the profile check:
@@ -314,6 +361,7 @@ After the profile check:
 - Confirm every social-proof element matches the facts recorded in the brief character for character, and that none appears in a Google Play set unless the user accepted the policy risk.
 - Check the feature graphic at 320 px wide: the name and line are readable, nothing important is near an edge, and it contains none of the content Google's guidance excludes.
 - Open each safe-area review copy from `draw_safe_area.py`: the whole subject and all text are inside the outlined box, and the dimmed area outside it is finished background, with no cut-off text and no empty band. Then look at the header and search results images at 400 px wide: the subject is still recognizable.
+- Watch every store video once with the sound off and go through the review checklist in `references/video-playbook.md`: the chosen length, real screens and real routes only, readable copy, the safe area and the loop on the App Store videos, the first 10 and first 30 seconds on the Google Play video.
 - Re-read every listing field against the evidence table and the legal and policy filter: no unsupported claim, no third-party brand or trademark, no banned wording, no keyword in the Apple keyword field that repeats the name or subtitle.
 - Confirm every row of `submission-checklist.md` has a status, and that everything marked ready exists at the path given.
 - Verify counts at the device-family level, including combined foldable image count and per-locale consistency.
@@ -347,22 +395,29 @@ storify/
 │   └── kit/                 # copy of the showcase kit used by the compositions
 ├── preview/
 │   └── contact-sheet.jpg
+├── video/                   # when a store video was chosen
+│   ├── video-plan.md        # flow, sound, and one storyboard per video
+│   ├── composition-brief-<asset>-<locale>.md
+│   └── source/<asset>-<locale>/   # editable Hyperframes project per video
 ├── app-store/
 │   ├── header/<locale>/header.png                  # product page header, 3840 × 1646
 │   ├── search-results/<locale>/search-result.png   # search results image, 3840 × 2560
+│   ├── header-video/<locale>/header.mp4            # 5–30 s loop, 3840 × 1646
+│   ├── search-results-video/<locale>/search-result.mp4
 │   ├── iphone/<locale>/01-hero.png, 02-...png, …
 │   ├── iphone-duo-outer/<locale>/…      # when chosen
 │   ├── iphone-duo-inner/<locale>/…
 │   └── ipad-13/<locale>/…
 └── google-play/
     ├── feature-graphic/<locale>/feature-graphic.png
+    ├── preview-video/<locale>/preview-video.mp4, thumbnail.jpg, youtube-upload.md
     ├── phone/<locale>/01-hero.png, 02-...png, …
     ├── tablet-7/<locale>/…              # when chosen
     ├── tablet-10/<locale>/…
     └── foldable/<locale>/…
 ```
 
-Adapt folder names for iPad, tablet, foldable, landscape, or additional locales when requested. The compositions in `source/` reference only the rendered images in `screens/`, so they stay editable after the replica code is deleted.
+Adapt folder names for iPad, tablet, foldable, landscape, or additional locales when requested. The compositions in `source/` reference only the rendered images in `screens/`, so they stay editable after the replica code is deleted. Each video project in `video/source/` carries its own copies of the screens, kit, fonts, and music it uses. Before delivery, delete the renderer's working folders inside them (`.hyperframes/`, `renders/`, `node_modules/`) and keep the composition files.
 
 The final response should state:
 - What was created and for which platforms/devices/locales.
@@ -373,6 +428,7 @@ The final response should state:
 - The submission checklist summary: what is ready, and exactly what is still needed from the user.
 - Each profile validator result, plus the official URLs and date checked.
 - The creative choices from the interview, which were defaults, and which frames are showcase frames.
+- Each store video: its path, canvas, length in seconds (and that the user chose it, or that it was a default), frame rate, whether it has sound and the credit that sound requires, the poster timestamp to set in App Store Connect, and for Google Play that the user must upload it to YouTube with the settings in `youtube-upload.md` and paste the URL into Play Console. If a chosen video was not rendered, say why.
 - Every social-proof element used, its source as given by the user, and where it was left out because of store policy.
 - That the screens were rendered from the source code rather than captured from a running app, with the list of approximations, substitutions, and synthetic data.
 - That the temporary replica code was deleted and the app source was not changed.
@@ -392,6 +448,9 @@ Do not claim technical compliance unless validation actually ran and its results
 - **The user wants a competitor's or other brand's name as a keyword:** explain that both stores prohibit it and that it risks rejection or removal, and leave it out. Offer the generic term for what that product does instead.
 - **The code has no layout for a chosen tablet, iPhone Duo, or foldable size:** render what the code produces at that viewport, tell the user it is the phone layout at a larger width, and let them decide whether to ship that set.
 - **User asks for an App Store "feature graphic", banner, or cover image:** make the product page header and search results images; say that these are Apple's names for them and that they reach people on iOS 27 or iPadOS 27 or later.
+- **Video tooling missing** (Node.js older than 22.19, no FFmpeg, or the Hyperframes download is declined or blocked): deliver the still assets, `video/video-plan.md`, and the composition briefs, and report that no video was rendered and what is needed to render it. Do not record a simulator instead.
+- **User asks for an App Store app preview** (the 15–30 s per-device video): explain that Apple requires app previews to be captured footage of the app in use, so Storify does not make them from rendered screens, and offer the header and search results videos.
+- **User wants a video length outside the store's range:** say the range (5–30 seconds on the App Store) and ask again; do not trim or pad silently.
 - **User wants a rating, award, or quote but cannot give the exact fact:** leave it out. Do not look for a plausible number.
 - **Unclear feature or claim:** omit it or label it as requiring product confirmation.
 - **Store rules changed:** follow the current official documentation, note the date checked in the validation report, and update the export target accordingly.
@@ -412,4 +471,6 @@ Do not claim technical compliance unless validation actually ran and its results
 - “Add iPhone Duo and iPad screenshots to the set.”
 - “Make the Google Play feature graphic for this app.”
 - “Make the App Store header and search result images for this app.”
+- “Make a 12-second App Store header video and a 30-second Google Play intro video for this app.”
+- “Storify this app with videos.”
 - “Audit these store screenshots and fix the dimensions, typography, and sequence.”

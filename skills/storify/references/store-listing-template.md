@@ -79,6 +79,7 @@ One table per store. Status is one of: **ready** (file or text produced, with it
 | Screenshots, iPad 11-inch and older sizes | optional (scaled from 13-inch) | 1–10 |
 | Screenshots, Mac / Apple TV / Vision Pro / Watch | required if the app runs there | per family |
 | Product page header image | optional, recommended (shown on iOS 27 / iPadOS 27 or later) | 3840 × 1646, PNG, no alpha; key art inside the 1646 × 661 safe area |
+| Product page header video / search results video | optional, in place of the image | 5–30 s, 30 or 60 fps, .mov/.m4v/.mp4, same canvas as the image; loops, muted by default; set the poster frame in App Store Connect |
 | Search results image | optional, recommended (as above) | 3:2, 1920 × 1280 to 3840 × 2560, PNG or JPEG, no alpha; key art inside the safe area |
 | Universal creative asset | optional, replaces the two above | 5244 × 2950, PNG, no alpha |
 | App previews | optional | up to 3 per size and locale, 15–30 s, ≤ 500 MB |
@@ -116,7 +117,7 @@ One table per store. Status is one of: **ready** (file or text produced, with it
 | Chromebook screenshots | optional | 4–8 |
 | Foldable screenshots | optional | 3–8: 1:1 inner, 4:3 inner, 10:16 outer |
 | Wear OS / Android TV (+ 1280 × 720 banner) / Automotive / XR | required if the app targets them | per form factor |
-| Preview video | optional, recommended (important for games) | public or unlisted YouTube URL, ads off |
+| Preview video (intro video) | optional, recommended (important for games) | public or unlisted YouTube URL, ads off; Storify renders the file, the user uploads it |
 | Alt text for graphics | optional, recommended | 140 each |
 | App category | required | |
 | Tags | optional, recommended | up to 5 from Google's list |
