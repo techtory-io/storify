@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Technical validation for store video exports (App Store header and search
-results videos, Google Play intro video).
+"""Technical validation for video exports: App Store header and search results
+videos, the Google Play intro video, and YouTube, TikTok, Instagram and
+LinkedIn videos.
 
 Requires ffprobe (part of FFmpeg) on PATH. No Python packages are needed.
 
@@ -117,6 +118,8 @@ def main() -> int:
             f"(x: {safe['x']}, y: {safe['y']}) for the whole timeline. This script cannot judge content; "
             "extract frames and check them with scripts/draw_safe_area.py."
         )
+    if profile.get("safe_zone"):
+        print(f"NOTE: {profile['safe_zone']} This script cannot judge content; look at frames from every scene.")
     if profile.get("loops"):
         print("NOTE: This placement loops the video. Compare the first and last frames by eye.")
     print()
@@ -167,8 +170,8 @@ def main() -> int:
             problems.append(f"file is {size_mb:.1f} MiB; limit is {max_mb:g} MiB")
         if autoplay is not None and duration > autoplay + 0.05:
             notes.append(f"only the first {autoplay:g} s autoplay; confirm nothing essential comes later")
-        if audio is None and profile.get("platform") == "google-play":
-            notes.append("no audio track; fine for muted autoplay, but the YouTube watch page will be silent")
+        if audio is None and profile.get("platform") != "apple":
+            notes.append("no audio track; fine where playback starts muted, silent everywhere else")
 
         status = "FAIL" if problems else "PASS"
         sound = audio.get("codec_name") if audio else "none"

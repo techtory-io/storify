@@ -115,8 +115,9 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 
 13. **Which videos.** (Multi-select; offer only the stores in scope.) App Store product page header video / App Store search results video / Google Play intro video / none. Say what each is: the two App Store videos replace the still header and search results images for people on iOS 27 or iPadOS 27 or later, loop, and play muted; the Google Play intro video is uploaded to the user's YouTube channel and its first 30 seconds autoplay muted on the listing. Say what Phase 0 found about Node.js and FFmpeg.
 14. **App Store video length.** (When an App Store video was chosen.) Apple accepts 5 to 30 seconds. 15 seconds (recommended) / 8 seconds, a short loop / 20 seconds / 30 seconds, the maximum. Accept any whole number from 5 to 30 typed as another answer, and a different length for the header and the search results video if the user wants one; reject anything outside 5–30 and ask again.
-15. **Google Play intro video length.** (When it was chosen.) 30 seconds (recommended: all of it autoplays) / 20 seconds / 45 seconds / 60 seconds. Accept another length from 10 to 120 seconds; say that only the first 30 seconds autoplay. Ask landscape or portrait only when the app is portrait-only; otherwise use landscape.
+15. **Google Play intro video length.** (When it was chosen.) 30 seconds (recommended: all of it autoplays) / 20 seconds / 45 seconds / 60 seconds. Accept another length from 10 to 60 seconds, which is the longest video Storify makes; say that only the first 30 seconds autoplay. Ask landscape or portrait only when the app is portrait-only; otherwise use landscape.
 16. **Sound.** Both stores start videos muted. Silent on the App Store and bundled music on Google Play (recommended) / bundled music everywhere / my own track / silent everywhere. Say that the bundled tracks are CC BY 4.0 and need the credit "Music: Sascha Ende, ende.app (CC BY 4.0)" wherever the video is published, which the YouTube description can carry and the App Store placements cannot.
+17. **Voice-over.** (When the Google Play intro video was chosen.) No voice-over (recommended: the listing plays it muted) / a spoken voice-over made with ElevenLabs. If yes, ask whether the ElevenLabs MCP server is connected in this session and which voice to use, then verify the connection yourself as `references/video-playbook.md` describes. App Store videos never get a voice-over: they play muted.
 
 **Follow up for facts.** For every "yes" in round 2, ask for the exact text and figures and where they come from: the precise accolade wording and year, the rating to one decimal and which store and country it is from, the count as it should be printed, the quote verbatim with its attribution. Offer to read them from the public store listing if the user gives the URL. Never estimate, round up, or fill in a figure yourself. If the user cannot supply a fact, leave that element out and say so.
 
@@ -125,7 +126,7 @@ Ask with the `AskUserQuestion` tool when it is available (at most four questions
 - **Google Play:** the Metadata policy and preview-asset guidance do not allow screenshots that show or suggest store performance, rankings, awards, accolades, user testimonials, ratings, download counts, or price and promotion wording. Leave every social-proof element out of the Google Play sets by default, tell the user why, and replace it with a benefit headline. Add them to Google Play only if the user insists after hearing this, and record the policy risk in the delivery report.
 - Google also discourages device imagery in Play screenshots. If the user chose a device style, use it on both stores and note this in the report; if they left it to you, use the 3D device for Apple story frames and the frameless card for Google Play story frames. Showcase frames use a device body on both stores (the user's chosen style, or 3D when they left it to you).
 
-**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, the App Store header and search results images as two dedicated images, and the full listing package. For videos, when the request asked for them or for the complete package and the video tooling is present: the App Store header and search results videos at 15 seconds each, silent, and the Google Play intro video at 30 seconds, landscape, with bundled music; otherwise no video. Record that these were defaults, including each length.
+**When nobody can answer** (non-interactive run, or the user says to just proceed): use realistic 3D device, mood chosen from the brand, two showcase frames, brand-gradient background with floating app elements, no social proof, the device families the stores require for the app's targets plus any others the code has dedicated layouts for, the App Store header and search results images as two dedicated images, and the full listing package. For videos, when the request asked for them or for the complete package and the video tooling is present: the App Store header and search results videos at 15 seconds each, silent, and the Google Play intro video at 30 seconds, landscape, with bundled music and no voice-over; otherwise no video. Record that these were defaults, including each length.
 
 Write the answers into the "Creative choices" section of `creative-brief.md`, with the source of every social-proof fact and the chosen videos with the length of each in seconds.
 
@@ -302,8 +303,9 @@ The method is plan → storyboard → composition brief → Hyperframes → chec
 2. **Plan.** Write `storify/video/video-plan.md`: the flow worth showing (entry → key action → result, each beat mapped to a rendered screen and a real route in the code), the sound choice, and one storyboard per video whose scene durations sum exactly to the chosen length.
 3. **Brief.** Write one `storify/video/composition-brief-<asset>-<locale>.md` per video.
 4. **Compose.** Scaffold one Hyperframes project per video in `storify/video/source/<asset>-<locale>/`, at the exact store canvas, using the rendered screens, the kit, and the campaign's shared CSS. Load the Hyperframes skills when they are installed.
-5. **Gate and render.** `npx hyperframes check` must pass with zero errors; look at `snapshot --review` stills; render a draft, then `--quality delivery --fps 30`.
-6. **Finish.** App Store videos: confirm the loop (last frame equals frame 0), save frame 0 as the poster, and check frames against the art safe area. Google Play video: pick the strongest settled frame as `thumbnail.jpg`, bake it as frame 0, and write `youtube-upload.md` with the title, description, music credit, and the required YouTube settings.
+5. **Voice-over, when chosen.** Before composing that video: check the ElevenLabs MCP connection with one short test call, generate one clip per narrated scene, and run `scripts/build_narration_timing.py` so the scenes are cut to the voice. If ElevenLabs is not connected or fails at any point, make the video without voice-over, record the reason in `storify/video/voiceover-status.md`, and carry on; never stop the run for it.
+6. **Gate and render.** `npx hyperframes check` must pass with zero errors; look at `snapshot --review` stills; render a draft, then `--quality delivery --fps 30`.
+7. **Finish.** App Store videos: confirm the loop (last frame equals frame 0), save frame 0 as the poster, and check frames against the art safe area. Google Play video: pick the strongest settled frame as `thumbnail.jpg`, bake it as frame 0, and write `youtube-upload.md` with the title, description, music credit, and the required YouTube settings.
 
 Rules that hold for every video:
 - Every scene shows rendered screens of the real app. Every transition between screens follows a route the code has. No invented UI, interaction, or in-app animation.
@@ -311,7 +313,10 @@ Rules that hold for every video:
 - The video works with the sound off.
 - App Store: subject and text inside the art safe area for the whole timeline; a seamless loop; no repetition of the name, icon, or subtitle; social proof only as supplied in the interview.
 - Google Play: the app on screen within the first 10 seconds; at least 80% of the running time shows the app; nothing essential after 30 seconds; no hands or fingers; no social proof, ratings, or awards other than a Google Play award the user holds.
+- No video is longer than 60 seconds.
 - Never upload, share, or publish a video. Rendering stays on this machine.
+
+Videos for YouTube ads, TikTok, Instagram, and LinkedIn, and a video on its own without the rest of the listing, are made by the standalone command `/storify:generate-video`, which follows the same playbook. Mention it in the final report; when the user asks for one of those during a Storify run, make it here with that skill's interview questions (purpose, length, voice-over).
 
 ### Phase 8 — Validate and review
 
@@ -398,6 +403,8 @@ storify/
 ├── video/                   # when a store video was chosen
 │   ├── video-plan.md        # flow, sound, and one storyboard per video
 │   ├── composition-brief-<asset>-<locale>.md
+│   ├── voice/<asset>-<locale>/      # when a voice-over was chosen: clips, narration-script.json, narration.json
+│   ├── voiceover-status.md          # made, or skipped and why
 │   └── source/<asset>-<locale>/   # editable Hyperframes project per video
 ├── app-store/
 │   ├── header/<locale>/header.png                  # product page header, 3840 × 1646
@@ -428,7 +435,7 @@ The final response should state:
 - The submission checklist summary: what is ready, and exactly what is still needed from the user.
 - Each profile validator result, plus the official URLs and date checked.
 - The creative choices from the interview, which were defaults, and which frames are showcase frames.
-- Each store video: its path, canvas, length in seconds (and that the user chose it, or that it was a default), frame rate, whether it has sound and the credit that sound requires, the poster timestamp to set in App Store Connect, and for Google Play that the user must upload it to YouTube with the settings in `youtube-upload.md` and paste the URL into Play Console. If a chosen video was not rendered, say why.
+- Each store video: its path, canvas, length in seconds (and that the user chose it, or that it was a default), frame rate, whether it has sound and the credit that sound requires, the poster timestamp to set in App Store Connect, and for Google Play that the user must upload it to YouTube with the settings in `youtube-upload.md` and paste the URL into Play Console. If a chosen video was not rendered, say why. If a voice-over was chosen and not made, say why, what to fix, and that `/storify:generate-video` will redo the video with it.
 - Every social-proof element used, its source as given by the user, and where it was left out because of store policy.
 - That the screens were rendered from the source code rather than captured from a running app, with the list of approximations, substitutions, and synthetic data.
 - That the temporary replica code was deleted and the app source was not changed.
@@ -449,6 +456,7 @@ Do not claim technical compliance unless validation actually ran and its results
 - **The code has no layout for a chosen tablet, iPhone Duo, or foldable size:** render what the code produces at that viewport, tell the user it is the phone layout at a larger width, and let them decide whether to ship that set.
 - **User asks for an App Store "feature graphic", banner, or cover image:** make the product page header and search results images; say that these are Apple's names for them and that they reach people on iOS 27 or iPadOS 27 or later.
 - **Video tooling missing** (Node.js older than 22.19, no FFmpeg, or the Hyperframes download is declined or blocked): deliver the still assets, `video/video-plan.md`, and the composition briefs, and report that no video was rendered and what is needed to render it. Do not record a simulator instead.
+- **A voice-over was chosen but ElevenLabs is not connected or fails:** deliver the video without voice-over and tell the user to fix the ElevenLabs MCP connection and run `/storify:generate-video`, which reuses the plan and rendered screens and makes a new video with the voice.
 - **User asks for an App Store app preview** (the 15–30 s per-device video): explain that Apple requires app previews to be captured footage of the app in use, so Storify does not make them from rendered screens, and offer the header and search results videos.
 - **User wants a video length outside the store's range:** say the range (5–30 seconds on the App Store) and ask again; do not trim or pad silently.
 - **User wants a rating, award, or quote but cannot give the exact fact:** leave it out. Do not look for a plausible number.

@@ -1,6 +1,6 @@
 # Music
 
-Bundled tracks for the store videos (see `references/video-playbook.md`):
+Bundled tracks for the videos (see `references/video-playbook.md`):
 
 - `happy-beats-business-moves-vol-10-by-ende-dot-app.mp3` (1:00, about 110 BPM)
 - `happy-beats-business-moves-vol-11-by-ende-dot-app.mp3` (1:28, about 115 BPM)
@@ -20,6 +20,6 @@ A video that uses one must carry the credit wherever it is published:
 
 > Music: Sascha Ende, ende.app (CC BY 4.0)
 
-For the Google Play intro video, put the credit in the YouTube description. The App Store header and search results placements have no place for a credit, so those videos are silent by default.
+For the Google Play intro video, put the credit in the YouTube description. For YouTube, TikTok, Instagram, and LinkedIn videos, put it in the post caption or description (`post.md`). The App Store header and search results placements have no place for a credit, so those videos are silent by default.
 
 The tracks and cue presets were taken from the [brag](https://github.com/latent-spaces/brag) skill (MIT), whose plan → brief → Hyperframes method Storify's video workflow follows.

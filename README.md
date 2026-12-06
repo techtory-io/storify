@@ -6,6 +6,8 @@
 
 **Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, store videos (App Store header and search results videos of 5–30 seconds and the Google Play intro video, at the length you choose), and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
 
+It also includes `/storify:generate-video`, a standalone command that makes a promo video of up to 60 seconds for the App Store, Google Play, YouTube ads, TikTok, Instagram, or LinkedIn, with an optional synced ElevenLabs voice-over.
+
 Open your app repository in Claude Code, say *"storify the codebase"*, and Storify will read the UI code, rebuild each screen as a temporary HTML replica, render it in a headless browser, study your competitors and the keywords people search for, write the listing text, design a screenshot campaign and feature graphic around your brand, export every size you choose, validate the files and the text against the store rules, and delete the temporary code.
 
 There is no simulator, emulator, device, Xcode, Android Studio, or app build involved. That makes it work for any codebase (SwiftUI, UIKit, Jetpack Compose, Android XML, Flutter, React Native, Expo, .NET MAUI, Kotlin Multiplatform, and others) on any machine with Python and a Chromium-based browser.
@@ -110,6 +112,7 @@ storify/
 ├── google-play/feature-graphic/<locale>/feature-graphic.png
 ├── google-play/preview-video/<locale>/preview-video.mp4, thumbnail.jpg, youtube-upload.md   # when chosen
 ├── video/                   # plan, storyboards, briefs, and the editable Hyperframes projects
+├── social/youtube/, tiktok/, instagram/, linkedin/   # from /storify:generate-video: the video and post.md
 ├── google-play/phone/<locale>/01-hero.png, 02-...png
 └── google-play/tablet-7/, tablet-10/, foldable/               # when chosen
 ```
@@ -138,6 +141,35 @@ The method is the one the [brag](https://github.com/latent-spaces/brag) skill us
 
 Storify does not make App Store app previews (the 15–30 s per-device videos): Apple requires those to be captured from the running app.
 
+### Generate a video on its own
+
+`/storify:generate-video` is a standalone command that turns the repository into a video without the rest of the listing:
+
+```text
+/storify:generate-video
+```
+
+It asks what the video is for and suggests a length for that purpose. No video is longer than 60 seconds.
+
+| Purpose | Canvas (px) | Suggested length | You can choose |
+| --- | --- | --- | --- |
+| App Store (header or search results) | 3840×1646, 3840×2560 | 15 s | 5–30 s |
+| Google Play intro video | 1920×1080, or 1080×1920 | 30 s | 10–60 s |
+| YouTube ads (in-stream, Shorts, bumper) | 1920×1080, or 1080×1920 | 15 s (6 s for a bumper) | 5–60 s |
+| TikTok | 1080×1920 | 15 s | 5–60 s |
+| Instagram (Reel or Story, feed) | 1080×1920, or 1080×1350 | 15 s | 5–60 s |
+| LinkedIn | 1920×1080, 1080×1080, or 1080×1350 | 30 s | 5–60 s |
+
+Store videos follow the store rules above. Videos for YouTube, TikTok, Instagram, and LinkedIn open with the app in the first three seconds, keep text clear of each platform's interface, may end on one call to action, and come with a `post.md` (caption, hashtags, music credit). Nothing is uploaded or posted for you. The platform limits are a baseline; check the platform's current specification before a paid campaign.
+
+### Voice-over with ElevenLabs
+
+Any video except the App Store ones (which play muted) can have a spoken voice-over. Storify asks whether you want one and whether the [ElevenLabs MCP server](https://elevenlabs.io/docs/eleven-api/resources/mcp-server) is connected to your Claude session, then checks the connection itself.
+
+The voice stays in sync because the video is cut to it: Storify writes one line per scene, generates one clip per line with your ElevenLabs voice, measures the clips, and gives each scene exactly the time its line needs (`scripts/build_narration_timing.py`). Each spoken line is also shown as a caption, since feeds and store listings start muted. Generating the voice uses your ElevenLabs credits, so Storify shows you the script first.
+
+If ElevenLabs is not connected, not authorized, or fails part-way, the run does not stop: you get the video without voice-over and a note saying what to fix. After fixing the connection, run `/storify:generate-video` again; it reuses the plan and the rendered screens and makes a new video with the voice.
+
 ### Featured badges and ratings
 
 Storify cannot see your store listing, so it asks. If the app has been featured or you want the rating shown, give the exact wording and figures and Storify prints them as supplied. It never estimates them. They go in the App Store set only by default, because Google Play's policy does not allow awards, rankings, ratings, testimonials, or download counts in screenshots.
@@ -163,6 +195,10 @@ Do the ASO for this app. Study the competitors and write the App Store name, sub
 
 ```text
 Add iPhone Duo and iPad screenshots to the set.
+```
+
+```text
+/storify:generate-video a 15-second TikTok video with a voice-over
 ```
 
 ```text
@@ -212,7 +248,7 @@ These profiles are baselines last checked on 2026-12-06. Store rules change, so 
 - [Apple creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications) (header and search results)
 - [Google Play preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151)
 
-Video profiles (`validate_store_video.py --list-profiles`): `apple-product-page-header-video`, `apple-search-results-video`, `google-play-preview-video-landscape`, `google-play-preview-video-portrait`.
+Video profiles (`validate_store_video.py --list-profiles`): `apple-product-page-header-video`, `apple-search-results-video`, `google-play-preview-video-landscape`, `google-play-preview-video-portrait`, `youtube-ad-landscape`, `youtube-ad-vertical`, `tiktok-video`, `instagram-reel`, `instagram-feed-video`, `linkedin-video-landscape`, `linkedin-video-square`, `linkedin-video-vertical`.
 
 ## Requirements
 
@@ -222,13 +258,15 @@ Video profiles (`validate_store_video.py --list-profiles`): `apple-product-page-
 
 That is the whole list for screenshots, graphics, and listing text. You do not need Xcode, Android Studio, an SDK, a simulator, an emulator, a device, Node.js, or a working build of your app.
 
-The optional store videos also need:
+The optional videos (in `/storify` and `/storify:generate-video`) also need:
 
 - Node.js 22.19 or later
 - [FFmpeg](https://ffmpeg.org/) on `PATH`
 - The Hyperframes CLI, which `npx hyperframes` downloads on first use (check it with `npx hyperframes doctor`)
 
 If these are missing, Storify still delivers everything else, plus the video plan and storyboards.
+
+A voice-over also needs an ElevenLabs account and its MCP server connected to Claude Code. Without it the video is made without voice-over.
 
 ## Validate screenshots yourself
 
