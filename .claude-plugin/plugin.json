@@ -1,0 +1,16 @@
+{
+  "name": "storify",
+  "displayName": "Storify",
+  "version": "1.0.0",
+  "description": "Turn a mobile app codebase into an artistic, informative, technically validated App Store and Google Play screenshot campaign.",
+  "license": "MIT",
+  "keywords": [
+    "app-store",
+    "google-play",
+    "screenshots",
+    "mobile-apps",
+    "react-native",
+    "expo",
+    "marketing-assets"
+  ]
+}

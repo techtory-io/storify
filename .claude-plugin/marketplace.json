@@ -1,0 +1,14 @@
+{
+  "name": "storify-marketplace",
+  "description": "The official marketplace for the Storify Claude Code plugin.",
+  "owner": {
+    "name": "Storify"
+  },
+  "plugins": [
+    {
+      "name": "storify",
+      "source": "./",
+      "description": "Create artistic, evidence-based, store-ready screenshots directly from a mobile app repository."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "baseline_checked": "2026-12-06",
+  "notice": "Baseline profiles only. Re-open official store documentation on every production run. Apple profiles are exact accepted resolutions. Google Play phone/tablet/foldable values are chosen export canvases that satisfy official constraints; Google does not prescribe one exact pixel resolution for every handset/tablet model.",
+  "sources": {
+    "apple": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+    "google_play": "https://support.google.com/googleplay/android-developer/answer/9866151"
+  },
+  "profiles": {
+    "apple-iphone-required-portrait": {
+      "platform": "apple",
+      "target": "iPhone with Dynamic Island (medium display), required iPhone display group",
+      "dimensions": [[1206, 2622], [1179, 2556]],
+      "min_count": 1,
+      "max_count": 10,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "resolution_type": "official_accepted_exact_sizes"
+    },
+    "apple-iphone-required-landscape": {
+      "platform": "apple",
+      "target": "iPhone with Dynamic Island (medium display), landscape",
+      "dimensions": [[2622, 1206], [2556, 1179]],
+      "min_count": 1,
+      "max_count": 10,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "resolution_type": "official_accepted_exact_sizes"
+    },
+    "apple-iphone-large-portrait": {
+      "platform": "apple",
+      "target": "iPhone with Dynamic Island (large display)",
+      "dimensions": [[1320, 2868], [1290, 2796], [1260, 2736]],
+      "min_count": 1,
+      "max_count": 10,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "resolution_type": "official_accepted_exact_sizes"
+    },
+    "apple-ipad-13-portrait": {
+      "platform": "apple",
+      "target": "iPad 13-inch display, required when app supports iPadOS",
+      "dimensions": [[2064, 2752], [2048, 2732]],
+      "min_count": 1,
+      "max_count": 10,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "resolution_type": "official_accepted_exact_sizes"
+    },
+    "apple-ipad-13-landscape": {
+      "platform": "apple",
+      "target": "iPad 13-inch display, landscape",
+      "dimensions": [[2752, 2064], [2732, 2048]],
+      "min_count": 1,
+      "max_count": 10,
+      "max_file_mb": null,
+      "must_be_opaque": true,
+      "resolution_type": "official_accepted_exact_sizes"
+    },
+    "google-play-phone-portrait": {
+      "platform": "google-play",
+      "target": "Google Play phone listing, portrait",
+      "dimensions": [[1080, 1920]],
+      "min_count": 2,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 320,
+      "max_side": 3840,
+      "max_side_to_short_side": 2.0,
+      "allowed_aspect_ratios": [[9, 16]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-phone-landscape": {
+      "platform": "google-play",
+      "target": "Google Play phone listing, landscape",
+      "dimensions": [[1920, 1080]],
+      "min_count": 2,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 320,
+      "max_side": 3840,
+      "max_side_to_short_side": 2.0,
+      "allowed_aspect_ratios": [[16, 9]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-tablet-portrait": {
+      "platform": "google-play",
+      "target": "Google Play tablet/Chromebook large-screen listing, portrait",
+      "dimensions": [[1440, 2560]],
+      "min_count": 4,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 1080,
+      "max_side": 7680,
+      "allowed_aspect_ratios": [[9, 16]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-tablet-landscape": {
+      "platform": "google-play",
+      "target": "Google Play tablet/Chromebook large-screen listing, landscape",
+      "dimensions": [[2560, 1440]],
+      "min_count": 4,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 1080,
+      "max_side": 7680,
+      "allowed_aspect_ratios": [[16, 9]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-foldable-square-inner": {
+      "platform": "google-play",
+      "target": "Google Play foldable unfolded inner display, square 1:1",
+      "dimensions": [[1600, 1600]],
+      "min_count": 1,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 960,
+      "max_side": 3840,
+      "allowed_aspect_ratios": [[1, 1]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-foldable-wide-inner": {
+      "platform": "google-play",
+      "target": "Google Play foldable unfolded inner display, wide 4:3 landscape (apps)",
+      "dimensions": [[1920, 1440]],
+      "min_count": 1,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 960,
+      "max_side": 3840,
+      "allowed_aspect_ratios": [[4, 3]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-foldable-outer-portrait": {
+      "platform": "google-play",
+      "target": "Google Play foldable folded outer display, 10:16 portrait (apps)",
+      "dimensions": [[1200, 1920]],
+      "min_count": 1,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 960,
+      "max_side": 3840,
+      "allowed_aspect_ratios": [[10, 16]],
+      "resolution_type": "chosen_export_canvas_within_official_constraints"
+    },
+    "google-play-wear-os": {
+      "platform": "google-play",
+      "target": "Google Play Wear OS app interface only",
+      "dimensions": [[512, 512]],
+      "min_count": 1,
+      "max_count": 8,
+      "max_file_mb": 8,
+      "must_be_opaque": true,
+      "min_side": 384,
+      "max_side": 3840,
+      "allowed_aspect_ratios": [[1, 1]],
+      "resolution_type": "chosen_export_canvas_meeting_official_minimum"
+    }
+  }
+}
