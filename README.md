@@ -4,6 +4,14 @@
 ![Version](https://img.shields.io/badge/version-2.3.0-informational)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)
 
+<p align="center">
+  <a href="docs/media/storify-overview.mp4">
+    <img src="docs/media/storify-overview.gif" alt="A 30-second tour of Storify: one prompt, screens rendered from code, every device family, the screenshot campaign, store graphics and videos, ASO and listing text, and validation" width="800" />
+  </a>
+  <br />
+  <sub>Everything one prompt produces, in 30 seconds. <a href="docs/media/storify-overview.mp4">Watch the full-quality video with sound</a>.</sub>
+</p>
+
 **Storify is a Claude Code plugin that turns your app's codebase into a complete store listing for the Apple App Store and Google Play, without running the app:** screenshots for every device family (iPhone, iPhone Duo, iPad, Android phones, tablets, foldables), the App Store product page header and search results images, the Google Play feature graphic, store videos (App Store header and search results videos of 5–30 seconds and the Google Play intro video, at the length you choose), and the ASO package: competitor study, keyword research, name, subtitle, keyword field, descriptions, tags, and a checklist of every required and optional item.
 
 It also includes `/storify:generate-video`, a standalone command that makes a promo video of up to 60 seconds for the App Store, Google Play, YouTube ads, TikTok, Instagram, or LinkedIn, with an optional synced ElevenLabs voice-over.
